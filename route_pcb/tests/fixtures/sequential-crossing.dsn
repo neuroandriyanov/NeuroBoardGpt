@@ -1,0 +1,13 @@
+(pcb sequential-crossing
+  (unit mm)
+  (resolution mm 1000)
+  (structure (boundary (rect pcb 0 0 12 12))
+    (layer Top (type signal)) (layer Bottom (type signal))
+    (rule (width 0.2) (clearance 0.2)))
+  (placement (component Terminal
+    (place L1 2 6 front 0) (place L2 10 6 front 0)
+    (place S1 6 3 front 0) (place S2 6 9 front 0)))
+  (library (image Terminal (pin P 1 0 0))
+    (padstack P (shape (circle Top 0.3))))
+  (network (net Long (pins L1-1 L2-1)) (net Short (pins S1-1 S2-1)))
+)

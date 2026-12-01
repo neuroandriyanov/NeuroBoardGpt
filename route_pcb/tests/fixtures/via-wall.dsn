@@ -1,0 +1,19 @@
+(pcb via-wall
+  (unit mm)
+  (resolution mm 1000)
+  (structure
+    (boundary (rect pcb 0 0 12 12))
+    (layer Top (type signal))
+    (layer Bottom (type signal))
+    (via V)
+    (rule (width 0.2) (clearance 0.2))
+    (keepout (rect Top 5 0 7 12))
+  )
+  (placement (component Terminal (place P1 2 6 front 0) (place P2 10 6 front 0)))
+  (library
+    (image Terminal (pin P 1 0 0))
+    (padstack P (shape (circle Top 0.3)))
+    (padstack V (shape (circle Top 0.5)) (shape (circle Bottom 0.5)))
+  )
+  (network (net N (pins P1-1 P2-1)))
+)

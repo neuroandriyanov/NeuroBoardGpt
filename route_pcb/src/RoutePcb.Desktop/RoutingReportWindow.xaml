@@ -1,0 +1,27 @@
+<Window x:Class="RoutePcb.Desktop.RoutingReportWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Отчёт трассировки" Width="1080" Height="680" MinWidth="800" MinHeight="470" Background="#0E1822" Foreground="#DEE8F1" FontFamily="Segoe UI" FontSize="14" Language="ru-RU" WindowStartupLocation="CenterOwner">
+  <Window.Resources>
+    <Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#243849"/><Setter Property="Foreground" Value="#AFC2CF"/><Setter Property="Padding" Value="9"/><Setter Property="BorderThickness" Value="0"/></Style>
+    <Style TargetType="DataGridRow"><Setter Property="Background" Value="#15222E"/><Setter Property="Foreground" Value="#DEE8F1"/><Setter Property="MinHeight" Value="28"/><Setter Property="ToolTip" Value="{Binding Reason}"/><Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#2F5665"/></Trigger></Style.Triggers></Style>
+    <Style TargetType="DataGridCell"><Setter Property="Padding" Value="8,6"/><Setter Property="BorderThickness" Value="0"/></Style>
+  </Window.Resources>
+  <Grid Margin="18">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="145"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel Margin="0,0,0,10"><TextBlock x:Name="StageTitle" Text="Этап 1 · Порядок цепей" FontSize="21" FontWeight="SemiBold"/><TextBlock x:Name="CountsText" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#80E0C7"/></DockPanel>
+    <TextBlock x:Name="StateText" Grid.Row="1" Margin="0,0,0,12" TextWrapping="Wrap" Foreground="#AFC2CF"/>
+    <DataGrid x:Name="RoutesGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" SelectionMode="Single" SelectionChanged="RouteSelected" Background="#101D28" BorderThickness="0" GridLinesVisibility="None" RowHeaderWidth="0" EnableRowVirtualization="True" HorizontalScrollBarVisibility="Auto">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="№" Binding="{Binding Order}" Width="45"/>
+        <DataGridTextColumn Header="Цепь" Binding="{Binding Net}" Width="105"/>
+        <DataGridTextColumn Header="Выводы" Binding="{Binding Pins}" Width="75"/>
+        <DataGridTextColumn Header="Длина, мм" Binding="{Binding LengthMm, StringFormat=F3}" Width="110"/>
+        <DataGridTextColumn Header="Слой" Binding="{Binding Layer}" Width="80"/>
+        <DataGridTextColumn Header="Via" Binding="{Binding ViaCount}" Width="45"/>
+        <DataGridTextColumn Header="Попытки" Binding="{Binding RoutingAttempts}" Width="75"/>
+        <DataGridTextColumn Header="Статус" Binding="{Binding StatusText}" Width="135"/>
+        <DataGridTextColumn Header="Причина" Binding="{Binding Reason}" Width="*" MinWidth="220"><DataGridTextColumn.ElementStyle><Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Margin" Value="0,4"/></Style></DataGridTextColumn.ElementStyle></DataGridTextColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+    <TextBox x:Name="LogText" Grid.Row="3" Margin="0,12,0,12" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="12"/>
+    <DockPanel Grid.Row="4"><StackPanel Orientation="Horizontal"><Button Content="Сохранить отчёт…" Click="ExportClick"/><Button Content="Скрыть маршрут" Click="ClearClick"/></StackPanel><Button x:Name="StopButton" Content="Остановить" Click="StopClick" HorizontalAlignment="Right" Margin="0"/></DockPanel>
+  </Grid>
+</Window>

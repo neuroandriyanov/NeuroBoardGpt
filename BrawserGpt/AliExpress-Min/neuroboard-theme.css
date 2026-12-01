@@ -1,0 +1,30 @@
+html, body, body.dark-mode {
+  color-scheme: dark;
+  background: #0e1822;
+  color: #dee8f1;
+  --theme-foreground-color: #dee8f1 !important;
+  --theme-background-color: #182733 !important;
+}
+
+#navbar {
+  color: #dee8f1;
+  background: #182733 !important;
+}
+
+#navbar::before { background: #2a3e4b; }
+#navbar .tab-item { color: #98afbf; }
+#navbar .tab-item.active {
+  color: #dee8f1;
+  background: #15222e;
+  box-shadow: inset 0 -2px #80e0c7;
+}
+
+#navbar .tab-item:not(.active):hover { background: #26394a; }
+#navbar button:enabled:hover { background: #3c566b; }
+#searchbar {
+  color: #dee8f1;
+  background: #15222e !important;
+}
+
+#searchbar input { color: #dee8f1; background: #0d1923; }
+#navbar :focus-visible, #searchbar :focus-visible { outline-color: #80e0c7; }

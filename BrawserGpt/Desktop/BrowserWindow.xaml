@@ -1,0 +1,128 @@
+<Window x:Class="BrawserGpt.BrowserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BrawserGpt · NeuroBoardGpt" Width="1280" Height="820" MinWidth="760" MinHeight="560"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource Page}" Foreground="{StaticResource Ink}"
+        FontFamily="Segoe UI" FontSize="14" PreviewKeyDown="BrowserKeys">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="{StaticResource Header}" Padding="18,10" BorderBrush="{StaticResource Divider}" BorderThickness="0,0,0,1">
+            <DockPanel LastChildFill="False">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock Text="BrawserGpt" Foreground="{StaticResource Mint}" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <Border Width="1" Height="22" Background="{StaticResource Line}" Margin="16,0"/>
+                    <TextBlock Text="NeuroBoardGpt" Foreground="{StaticResource Muted}" FontSize="13" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button DockPanel.Dock="Right" x:Name="ManualButton" Content="Ручной режим" Click="ManualClick" Margin="12,0,0,0"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="ModeDot" Width="7" Height="7" Fill="{StaticResource Mint}" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="ModeText" Text="MCP готов" FontSize="12" Foreground="{StaticResource Mint}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="1" Background="{StaticResource Panel}" BorderBrush="{StaticResource Divider}" BorderThickness="0,0,0,1" Padding="12,6">
+            <DockPanel LastChildFill="True">
+                <Button Content="&#xE710;" ToolTip="Новая вкладка (Ctrl+T)" AutomationProperties.Name="Новая вкладка"
+                        DockPanel.Dock="Right" Style="{StaticResource Icon}" Click="NewTabClick" Margin="8,0,0,0"/>
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="TabStrip" Orientation="Horizontal"/>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="2" Background="{StaticResource Header}" BorderBrush="{StaticResource Divider}" BorderThickness="0,0,0,1" Padding="12,8">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <Button x:Name="BackButton" Content="&#xE72B;" ToolTip="Назад" AutomationProperties.Name="Назад" Style="{StaticResource Icon}" Click="BackClick"/>
+                    <Button x:Name="ForwardButton" Content="&#xE72A;" ToolTip="Вперёд" AutomationProperties.Name="Вперёд" Style="{StaticResource Icon}" Click="ForwardClick"/>
+                    <Button x:Name="RefreshButton" Content="&#xE72C;" ToolTip="Обновить" AutomationProperties.Name="Обновить" Style="{StaticResource Icon}" Click="RefreshClick"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="6,0,0,0">
+                    <Button Content="Открыть" AutomationProperties.AutomationId="GoToAddress" Click="AddressClick" Margin="0,0,6,0"/>
+                    <Button Content="ЧИП и ДИП" Click="StoreClick" Tag="chipdip" Margin="0,0,6,0"/>
+                    <Button Content="AliExpress" Click="StoreClick" Tag="aliexpress"/>
+                </StackPanel>
+                <TextBox x:Name="Address" AutomationProperties.Name="Адрес" AutomationProperties.AutomationId="Address"
+                         ToolTip="Адрес страницы (Ctrl+L)" KeyDown="AddressKey"/>
+            </DockPanel>
+        </Border>
+
+        <Border x:Name="ManualBanner" Grid.Row="3" Background="#342C22" BorderBrush="#6D5840" BorderThickness="0,0,0,1"
+                Padding="16,9" Visibility="Collapsed">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,0,0,0">
+                    <Button x:Name="OpenCheckButton" Content="Открыть проверку" AutomationProperties.AutomationId="OpenCheck"
+                            Click="OpenCheckClick" Margin="0,0,8,0" Visibility="Collapsed"/>
+                    <Button x:Name="ResumeButton" Content="Продолжить MCP" AutomationProperties.AutomationId="ResumeMcp"
+                            Click="ResumeClick"/>
+                </StackPanel>
+                <TextBlock x:Name="ManualText" Foreground="{StaticResource Warning}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <Border x:Name="PreviewBanner" Grid.Row="4" Background="#193630" BorderBrush="#42796F" BorderThickness="0,0,0,1"
+                Padding="16,9" Visibility="Collapsed">
+            <DockPanel>
+                <Button Content="Отмена" DockPanel.Dock="Right" Click="CancelPreviewClick"/>
+                <Button Content="Добавить в корзину" AutomationProperties.AutomationId="CommitPurchase" DockPanel.Dock="Right"
+                        Style="{StaticResource Primary}" Click="CommitClick" Margin="12,0,6,0"/>
+                <TextBlock x:Name="PreviewText" TextWrapping="Wrap" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="5" x:Name="Viewport" Background="{StaticResource Page}">
+            <ScrollViewer x:Name="Home" VerticalScrollBarVisibility="Auto">
+                <StackPanel MaxWidth="840" Margin="36,42,36,36">
+                    <TextBlock Text="Закупка компонентов" FontSize="36" FontWeight="SemiBold" Margin="0,0,0,7"/>
+                    <TextBlock Text="Введите артикул или название детали и выберите магазин." Foreground="{StaticResource Muted}" FontSize="15"/>
+                    <TextBox x:Name="PartQuery" AutomationProperties.Name="Название или артикул компонента"
+                             ToolTip="Название или артикул компонента" FontSize="17" Margin="0,22,0,22" KeyDown="SearchKey"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Background="{StaticResource Panel}" BorderBrush="{StaticResource Divider}" BorderThickness="1" CornerRadius="8" Padding="20">
+                            <StackPanel>
+                                <TextBlock Text="ЧИП и ДИП" FontSize="23" FontWeight="SemiBold"/>
+                                <TextBlock Text="chipdip.ru" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,4,0,18"/>
+                                <WrapPanel>
+                                    <Button Content="Искать" AutomationProperties.Name="Искать в ЧИП и ДИП" Click="SearchClick" Tag="chipdip" Style="{StaticResource Primary}" Margin="0,0,8,0"/>
+                                    <Button Content="Корзина" AutomationProperties.Name="Корзина ЧИП и ДИП" Click="CartClick" Tag="chipdip"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Background="{StaticResource Panel}" BorderBrush="{StaticResource Divider}" BorderThickness="1" CornerRadius="8" Padding="20">
+                            <StackPanel>
+                                <TextBlock Text="AliExpress" FontSize="23" FontWeight="SemiBold"/>
+                                <TextBlock Text="aliexpress.ru" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,4,0,18"/>
+                                <WrapPanel>
+                                    <Button Content="Искать" AutomationProperties.Name="Искать на AliExpress" Click="SearchClick" Tag="aliexpress" Style="{StaticResource Primary}" Margin="0,0,8,0"/>
+                                    <Button Content="Корзина" AutomationProperties.Name="Корзина AliExpress" Click="CartClick" Tag="aliexpress"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <Border Grid.Row="6" Background="{StaticResource Panel}" BorderBrush="{StaticResource Divider}" BorderThickness="0,1,0,0" Padding="14,7">
+            <DockPanel>
+                <TextBlock x:Name="TabCount" DockPanel.Dock="Right" Foreground="{StaticResource Muted}" FontSize="12" Margin="12,0,0,0"/>
+                <TextBlock x:Name="StatusText" Foreground="{StaticResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

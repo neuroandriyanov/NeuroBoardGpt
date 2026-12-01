@@ -1,0 +1,52 @@
+{
+  "id": "fr4-2l-standard",
+  "name": "FR-4 · 2 слоя · 35 мкм",
+  "revision": 1,
+  "builtin": true,
+  "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+  "scope": {
+    "material": "FR-4",
+    "layers": 2,
+    "nominal_outer_copper_um": 35,
+    "soldermask": "green",
+    "silkscreen": "white",
+    "assembly": "normal clearance-fit THT and conventional SMT"
+  },
+  "parameters": {
+    "pth_add_mm": 0.25,
+    "pth_hole_growth_mm": 0,
+    "min_drill_mm": 0.5,
+    "annular_mm": 0.25,
+    "npth_add_mm": 0,
+    "min_npth_drill_mm": 0.5,
+    "min_hole_spacing_mm": 0.45,
+    "min_copper_gap_mm": 0.2,
+    "min_hole_copper_gap_mm": 0.25,
+    "smd_toe_mm": 0.2,
+    "smd_heel_mm": 0.1,
+    "smd_side_mm": 0.05,
+    "smd_land_growth_mm": 0,
+    "min_smd_pad_mm": 0.25,
+    "mask_expansion_mm": 0.05,
+    "min_mask_web_mm": 0.12,
+    "paste_reduction_mm": 0,
+    "board_thickness_mm": 1.6,
+    "min_trace_width_mm": 0.2,
+    "min_copper_to_board_edge_mm": 0.5,
+    "via_drill_mm": 0.3,
+    "via_annular_mm": 0.2,
+    "min_silk_line_width_mm": 0.15,
+    "min_silk_text_height_mm": 1.0,
+    "min_silk_to_pad_mm": 0.15
+  },
+  "sources": [
+    "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+    "https://jlcpcb.com/capabilities/Capabilities",
+    "https://jlcpcb.com/blog/through-hole-soldering-guide",
+    "https://www.pcbway.com/capabilities.html",
+    "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+    "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+    "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+    "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+  ]
+}

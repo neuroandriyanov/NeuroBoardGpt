@@ -1,0 +1,64 @@
+<Window x:Class="RoutePcb.Desktop.ManualRoutingWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Помощь в трассировке" Width="400" Height="720" MinWidth="370" MinHeight="300" ShowInTaskbar="False" WindowStartupLocation="CenterOwner" WindowStyle="ToolWindow" Background="#0E1822" Foreground="#DEE8F1" FontFamily="Segoe UI" FontSize="13">
+  <Window.Resources>
+    <Style TargetType="ComboBox"><Setter Property="Foreground" Value="#15222E"/><Setter Property="Background" Value="#DFE9EF"/><Setter Property="MinHeight" Value="28"/><Setter Property="Margin" Value="0,3,0,7"/></Style>
+    <Style x:Key="Compact" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Padding" Value="8,5"/><Setter Property="Margin" Value="0,0,5,5"/></Style>
+    <DataTemplate x:Key="ChoiceText"><TextBlock Text="{Binding}" Foreground="#142330"/></DataTemplate>
+  </Window.Resources>
+  <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="14">
+    <TextBlock x:Name="NetTitle" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8"/>
+    <StackPanel x:Name="QuestionPanel">
+      <TextBlock Text="Требуется помощь в прокладке маршрута" TextWrapping="Wrap" FontSize="16" Margin="0,0,0,10"/>
+      <TextBlock x:Name="FailureText" TextWrapping="Wrap" Foreground="#D8B98A" Margin="0,0,0,12"/>
+      <StackPanel Orientation="Horizontal"><Button Content="Помочь" Click="HelpClick" Background="#235F57"/><Button Content="Закончить" Click="FinishClick"/></StackPanel>
+    </StackPanel>
+    <StackPanel x:Name="EditorPanel" Visibility="Collapsed">
+      <TextBlock Text="Инструмент"/><ComboBox x:Name="ModeBox" SelectedIndex="0" SelectionChanged="ModeChanged" SelectedValuePath="Tag">
+        <ComboBoxItem Tag="draw"><TextBlock Text="Дорожка · щелчки по плате" Foreground="#142330"/></ComboBoxItem><ComboBoxItem Tag="point"><TextBlock Text="Переместить точку · перетащить" Foreground="#142330"/></ComboBoxItem>
+        <ComboBoxItem Tag="path"><TextBlock Text="Переместить дорожку · перетащить" Foreground="#142330"/></ComboBoxItem><ComboBoxItem Tag="net"><TextBlock Text="Переместить цепь · перетащить" Foreground="#142330"/></ComboBoxItem>
+        <ComboBoxItem Tag="insert"><TextBlock Text="Вставить узел · щёлкнуть на дорожке" Foreground="#142330"/></ComboBoxItem><ComboBoxItem Tag="via"><TextBlock Text="Вставить переход · щёлкнуть на плате" Foreground="#142330"/></ComboBoxItem>
+        <ComboBoxItem Tag="move_via"><TextBlock Text="Переместить переход · перетащить" Foreground="#142330"/></ComboBoxItem>
+      </ComboBox>
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <ComboBox x:Name="LayerBox" ItemTemplate="{StaticResource ChoiceText}" SelectionChanged="LayerChanged" AutomationProperties.Name="Слой ручной трассировки"/>
+        <Button Grid.Column="1" Content="→ На слой" Style="{StaticResource Compact}" Click="SwitchLayerClick" ToolTip="Переход в конце дорожки и продолжение на выбранном слое"/>
+      </Grid>
+      <ComboBox x:Name="ViaBox" ItemTemplate="{StaticResource ChoiceText}" AutomationProperties.Name="Тип перехода"/>
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <ComboBox x:Name="PathBox" SelectionChanged="PathChanged" SelectedValuePath="Id" AutomationProperties.Name="Дорожка"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" Foreground="#142330"/></DataTemplate></ComboBox.ItemTemplate></ComboBox>
+        <Button Grid.Column="1" Content="Новая ветвь" Style="{StaticResource Compact}" Click="NewPathClick"/>
+      </Grid>
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,6,0"><TextBlock Text="Узел"/><ComboBox x:Name="NodeBox" ItemTemplate="{StaticResource ChoiceText}" SelectionChanged="NodeChanged"/></StackPanel>
+        <StackPanel Grid.Column="1"><TextBlock Text="Шаг сдвига, мм"/><TextBox x:Name="StepBox" Text="0,1" Padding="5,3" Margin="0,3,0,7"/></StackPanel>
+      </Grid>
+      <WrapPanel><Button Content="←" Tag="left" Click="NudgeClick" Style="{StaticResource Compact}"/><Button Content="→" Tag="right" Click="NudgeClick" Style="{StaticResource Compact}"/><Button Content="↑" Tag="up" Click="NudgeClick" Style="{StaticResource Compact}"/><Button Content="↓" Tag="down" Click="NudgeClick" Style="{StaticResource Compact}"/><Button Content="Удалить узел" Click="DeleteNodeClick" Style="{StaticResource Compact}"/></WrapPanel>
+      <Grid Margin="0,3,0,7"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,6,0"><TextBlock Text="X, мм"/><TextBox x:Name="XBox" Padding="5,3"/></StackPanel>
+        <StackPanel Grid.Column="1" Margin="0,0,6,0"><TextBlock Text="Y, мм"/><TextBox x:Name="YBox" Padding="5,3"/></StackPanel>
+        <Button Grid.Column="2" Content="Задать" Click="CoordinatesClick" VerticalAlignment="Bottom" Style="{StaticResource Compact}"/>
+      </Grid>
+      <Grid Margin="0,0,0,5"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,6,0"><TextBlock Text="Радиус, мм"/><TextBox x:Name="RadiusBox" Text="0,5" Padding="5,3"/></StackPanel>
+        <Button Grid.Column="1" Content="Радиус" Click="RadiusClick" Style="{StaticResource Compact}" VerticalAlignment="Bottom"/>
+        <Button Grid.Column="2" Content="Угол" Click="AngleClick" Style="{StaticResource Compact}" VerticalAlignment="Bottom"/>
+      </Grid>
+      <Grid Margin="0,0,0,7"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,6,0"><TextBlock Text="Ширина цепи, мм"/><TextBox x:Name="WidthBox" Padding="5,3"/></StackPanel>
+        <Button Grid.Column="1" Content="Изменить" Click="WidthClick" Style="{StaticResource Compact}" VerticalAlignment="Bottom"/>
+      </Grid>
+      <WrapPanel><Button x:Name="UndoButton" Content="↶ Отмена" Click="UndoClick" Style="{StaticResource Compact}"/><Button x:Name="RedoButton" Content="↷ Повтор" Click="RedoClick" Style="{StaticResource Compact}"/><Button Content="Удалить дорожку" Click="DeletePathClick" Style="{StaticResource Compact}"/><Button Content="Удалить переход" Click="DeleteViaClick" Style="{StaticResource Compact}"/></WrapPanel>
+      <CheckBox x:Name="SnapToggle" Content="Привязка к площадкам и сетке" IsChecked="True"/>
+      <WrapPanel><Button Content="Проверить" Click="CheckClick" Style="{StaticResource Compact}"/><Button x:Name="AutoButton" Content="Достроить автоматически" Click="AutoClick" Style="{StaticResource Compact}"/></WrapPanel>
+      <Button x:Name="AutoLayerButton" Content="Достроить на выбранном слое" Click="AutoLayerClick" Style="{StaticResource Compact}" ToolTip="Добавить дорожки только на выбранном слое. Сначала выведите нужные группы меди на этот слой."/>
+      <Button x:Name="AutoStepButton" Content="Добавить ближайшее соединение" Click="AutoStepClick" Style="{StaticResource Compact}" ToolTip="Добавить одно проверенное соединение между доступными группами меди."/>
+      <TextBlock Text="Начальный вывод"/><ComboBox x:Name="StartPinBox" ItemTemplate="{StaticResource ChoiceText}" AutomationProperties.Name="Начальный вывод для достройки"/>
+      <Button x:Name="AutoPinButton" Content="Достроить от выбранного вывода" Click="AutoPinClick" Style="{StaticResource Compact}" ToolTip="Соединить группу выбранного вывода с другой доступной группой меди."/>
+      <TextBlock x:Name="CheckText" TextWrapping="Wrap" Foreground="#D8B98A" Margin="0,4,0,8"/>
+      <Button x:Name="CommitButton" Content="Применить и продолжить" Background="#235F57" Click="CommitClick" Margin="0,0,0,6"/>
+      <Button x:Name="ProgressButton" Content="Сохранить промежуточную медь" Click="ProgressClick" Margin="0,0,0,6" ToolTip="Сохранённые участки учитываются при прокладке других цепей. Незавершённая цепь остаётся в очереди; поиск остановится."/>
+      <Button Content="Закончить" Click="FinishClick" Margin="0"/>
+    </StackPanel>
+    <TextBlock x:Name="ErrorText" TextWrapping="Wrap" Foreground="#FF9988" Margin="0,8,0,0"/>
+  </StackPanel></ScrollViewer>
+</Window>

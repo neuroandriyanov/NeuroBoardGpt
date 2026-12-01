@@ -1,0 +1,70 @@
+<Window x:Class="RoutePcb.Desktop.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:RoutePcb.Desktop" Title="Route PCB — просмотр платы" Width="1440" Height="940" MinWidth="1080" MinHeight="700" AllowDrop="True" Drop="OnDrop" PreviewKeyDown="OnKeyDown">
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="*"/><RowDefinition Height="31"/></Grid.RowDefinitions>
+    <Border Background="#182733" BorderBrush="#2A3E4B" BorderThickness="0,0,0,1" Padding="20,12">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Left" Width="225"><TextBlock Text="ROUTE PCB" FontSize="21" FontWeight="SemiBold" Foreground="#80E0C7"/><TextBlock Text="Рабочее пространство платы" FontSize="12" Foreground="#98AFBF"/></StackPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"><Button Content="Открыть DSN + DO" Click="OpenClick" Background="#235F57"/><Button Content="Подключить DO" Click="OpenDoClick"/><Button Content="Вписать · F" Click="FitClick"/><Button Content="Снимок PNG" Click="SnapshotClick"/></StackPanel>
+        <StackPanel VerticalAlignment="Center"><TextBlock x:Name="FileTitle" Text="Нет открытой платы" FontSize="16" FontWeight="SemiBold"/><TextBlock x:Name="BoardSubtitle" Text="DSN / DO" FontSize="12" Foreground="#98AFBF"/></StackPanel>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="235" MinWidth="210"/><ColumnDefinition Width="5"/><ColumnDefinition Width="*"/><ColumnDefinition Width="5"/><ColumnDefinition Width="290" MinWidth="245"/></Grid.ColumnDefinitions>
+      <Border Background="#15222E" Padding="15">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <TextBlock Text="СЛОИ ПЛАТЫ" Foreground="#93AAB9" FontSize="12" FontWeight="SemiBold" Margin="0,5,0,10"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10"><Button Content="Все" Click="AllLayersClick" Padding="11,5"/><Button Content="Top" Click="TopClick" Padding="11,5"/><Button Content="Bottom" Click="BottomClick" Padding="11,5"/></StackPanel>
+            <StackPanel x:Name="LayersPanel"/>
+            <Border Height="1" Background="#2B3C48" Margin="0,14"/>
+            <TextBlock Text="ОТОБРАЖЕНИЕ" Foreground="#93AAB9" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <CheckBox x:Name="ComponentsToggle" Content="Контуры деталей" IsChecked="True" Click="OptionsClick"/>
+            <CheckBox x:Name="LabelsToggle" Content="Обозначения" IsChecked="True" Click="OptionsClick"/>
+            <CheckBox x:Name="PlanesToggle" Content="Полигоны питания" IsChecked="True" Click="OptionsClick"/>
+            <CheckBox x:Name="KeepoutsToggle" Content="Запретные области" IsChecked="True" Click="OptionsClick"/>
+            <CheckBox x:Name="ConnectionsToggle" Content="Связи выводов" Click="OptionsClick" ToolTip="Линии между выводами одной цепи; не результат проверки непротрассированных соединений."/>
+            <CheckBox x:Name="GridToggle" Content="Сетка" IsChecked="True" Click="OptionsClick"/>
+            <Border Height="1" Background="#2B3C48" Margin="0,14"/>
+            <TextBlock Text="ТРАССИРОВКА" Foreground="#93AAB9" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <DockPanel Margin="0,0,0,8"><TextBlock Text="Шаг поиска, мм" VerticalAlignment="Center"/><TextBox x:Name="SearchStepBox" Text="0,1" Width="65" HorizontalAlignment="Right" Padding="6,3"/></DockPanel>
+            <Expander Header="Параметры" Foreground="#AFC2CF" Margin="0,0,0,8"><StackPanel Margin="0,5,0,0">
+              <CheckBox x:Name="AllowViasToggle" Content="Переходы при необходимости" IsChecked="True" FontSize="11"/>
+              <DockPanel Margin="0,0,0,5"><TextBlock Text="Выход, мм" VerticalAlignment="Center" FontSize="12"/><TextBox x:Name="PadExitBox" Text="0,3" Width="70" HorizontalAlignment="Right" Padding="5,3" ToolTip="Прямой выход за край площадки перед первым поворотом"/></DockPanel>
+              <DockPanel Margin="0,0,0,5"><TextBlock Text="Мин. отрезок, мм" VerticalAlignment="Center" FontSize="12"/><TextBox x:Name="MinStraightBox" Text="0,25" Width="70" HorizontalAlignment="Right" Padding="5,3" ToolTip="Минимальная длина прямого участка между поворотами"/></DockPanel>
+              <DockPanel><TextBlock Text="Лимит узлов" VerticalAlignment="Center" FontSize="12"/><TextBox x:Name="NodeLimitBox" Text="250000" Width="70" HorizontalAlignment="Right" Padding="5,3"/></DockPanel>
+            </StackPanel></Expander>
+            <Button x:Name="RouteButton" Content="Рассчитать порядок" Click="RouteClick" IsEnabled="False" Padding="8,7" Margin="0,0,0,6"/>
+            <Button x:Name="PlaceRoutesButton" Content="Проложить трассы" Background="#235F57" Click="PlaceRoutesClick" IsEnabled="False" Padding="8,7" Margin="0,0,0,6"/>
+            <Button Content="Отчёт" Click="ReportClick" Padding="8,7" Margin="0"/>
+            <Button Content="Править выбранную цепь" Click="EditRouteClick" Padding="8,7" Margin="0,6,0,0"/>
+            <Button Content="Правка платы" Click="EditBoardClick" Padding="8,7" Margin="0,6,0,0"/>
+            <Button Content="Примыкания меди…" Click="OpenContactsClick" Padding="8,7" Margin="0,6,0,0"/>
+            <Button Content="Экспорт SES…" Click="ExportSesClick" Padding="8,7" Margin="0,6,0,0"/>
+            <ProgressBar x:Name="RoutingProgressBar" Height="4" Margin="0,9,0,5" Foreground="#80E0C7" Background="#26394A"/>
+            <TextBlock x:Name="RoutingStatusText" Text="Готов к расчёту" FontSize="11" Foreground="#AFC2CF" TextTrimming="CharacterEllipsis"/>
+            <Border Height="1" Background="#2B3C48" Margin="0,10"/>
+            <TextBlock Text="ПРАВИЛА И ИМПОРТ" Foreground="#93AAB9" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <Button x:Name="EditRulesButton" Content="Редактировать правила" Click="EditRulesClick" IsEnabled="False" Margin="0,0,0,12" Padding="8,7"/>
+            <TextBlock x:Name="RulesText" Text="Загрузите DSN для просмотра параметров платы." TextWrapping="Wrap" FontSize="13" LineHeight="21"/><TextBlock x:Name="WarningsText" TextWrapping="Wrap" Foreground="#D8B98A" FontSize="12" Margin="0,14,0,0" LineHeight="18"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+      <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch" Background="#233541"/>
+      <TabControl x:Name="ViewTabs" Grid.Column="2" SelectionChanged="ViewTabChanged">
+        <TabItem Header="Плата"><Grid><local:BoardCanvas x:Name="Canvas"/><Border VerticalAlignment="Top" HorizontalAlignment="Right" Background="#CC172633" CornerRadius="5" Margin="14" Padding="10,6" IsHitTestVisible="False"><TextBlock x:Name="ViewLabel" Text="Совмещённые слои" FontSize="12" Foreground="#A8C3CD"/></Border></Grid></TabItem>
+        <TabItem Header="Все слои"><UniformGrid x:Name="LayerViews" Columns="2"/></TabItem>
+      </TabControl>
+      <GridSplitter Grid.Column="3" Width="5" HorizontalAlignment="Stretch" Background="#233541"/>
+      <Border Grid.Column="4" Background="#15222E" Padding="14">
+        <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="2*"/><RowDefinition Height="Auto"/><RowDefinition Height="3*"/></Grid.RowDefinitions>
+          <TextBlock Text="ДЕТАЛИ И ЦЕПИ" Foreground="#93AAB9" FontSize="12" FontWeight="SemiBold" Margin="0,5,0,12"/>
+          <TextBox x:Name="SearchBox" Grid.Row="1" TextChanged="SearchChanged" ToolTip="Поиск по обозначению, корпусу или имени цепи" Margin="0,0,0,10"/>
+          <TabControl x:Name="InspectorTabs" Grid.Row="2"><TabItem Header="Детали"><ListBox x:Name="ComponentList" SelectionChanged="ComponentChanged" DisplayMemberPath="Reference"/></TabItem><TabItem Header="Цепи"><ListBox x:Name="NetList" SelectionChanged="NetChanged" DisplayMemberPath="Name"/></TabItem></TabControl>
+          <Border Grid.Row="3" Height="1" Background="#2B3C48" Margin="0,14"/>
+          <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto"><StackPanel><TextBlock x:Name="InspectorTitle" Text="Инспектор" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,8"/><TextBlock x:Name="InspectorText" Text="Выберите деталь на плате или в списке.&#10;&#10;Ctrl + щелчок по площадке подсвечивает цепь." TextWrapping="Wrap" Foreground="#AFC2CF" FontSize="13" LineHeight="21"/><StackPanel x:Name="PinsPanel" Margin="0,12,0,0"/></StackPanel></ScrollViewer>
+        </Grid>
+      </Border>
+    </Grid>
+    <Border Grid.Row="2" Background="#182733" Padding="13,5"><DockPanel><TextBlock x:Name="McpStatus" DockPanel.Dock="Right" Text="MCP · готов" Foreground="#80D6BC" FontSize="12"/><TextBlock x:Name="StatusText" Text="Колесо — масштаб · перетаскивание — сдвиг · F — вписать · Esc — снять выделение" Foreground="#A1B7C5" FontSize="12"/></DockPanel></Border>
+  </Grid>
+</Window>

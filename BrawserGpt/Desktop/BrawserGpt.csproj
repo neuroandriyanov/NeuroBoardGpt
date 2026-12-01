@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(WebView2SdkDir)' == ''">
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3912.50" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(WebView2SdkDir)' != ''">
+    <Reference Include="Microsoft.Web.WebView2.Core" HintPath="$(WebView2SdkDir)/Microsoft.Web.WebView2.Core.dll" Private="true" />
+    <Reference Include="Microsoft.Web.WebView2.Wpf" HintPath="$(WebView2SdkDir)/Microsoft.Web.WebView2.Wpf.dll" Private="true" />
+    <None Include="$(WebView2SdkDir)/WebView2Loader.dll" Link="WebView2Loader.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../AliExpress-Min/page-dom.mjs" LogicalName="AliExpressDom" />
+    <EmbeddedResource Include="page-tools.js" LogicalName="PageTools" />
+  </ItemGroup>
+</Project>

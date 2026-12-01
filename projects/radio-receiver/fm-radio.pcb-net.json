@@ -1,0 +1,4057 @@
+{
+  "format": "pcb-schematic-handoff",
+  "schema_version": 1,
+  "units": "mm",
+  "footprint_view": "top_y_up",
+  "source": {
+    "id": "0ea7d0d719b843c49259d295a003bf96",
+    "title": "FM-приёмник NeuroBoardGpt",
+    "revision": 5
+  },
+  "components": [
+    {
+      "ref": "DA2",
+      "value": "MCP1700-3002",
+      "library_id": "67c84e827f6c4b0988302111e5337ce6",
+      "library_revision": 1,
+      "mpn": "MCP1700-3002E/TO",
+      "manufacturer": "Microchip Technology",
+      "footprint": {
+        "name": "TO-92 · шаг 2.54 mm после формовки",
+        "mount_type": "tht",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "tht",
+            "shape": "rect",
+            "x": -2.54,
+            "y": 0.0,
+            "width": 1.6,
+            "height": 1.6,
+            "angle_deg": 0,
+            "drill": 1.0
+          },
+          {
+            "number": "2",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 1.6,
+            "height": 1.6,
+            "angle_deg": 0,
+            "drill": 1.0
+          },
+          {
+            "number": "3",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 2.54,
+            "y": 0.0,
+            "width": 1.6,
+            "height": 1.6,
+            "angle_deg": 0,
+            "drill": 1.0
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                -2.65,
+                -1.37
+              ],
+              [
+                2.65,
+                -1.37
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -2.45,
+                1.2
+              ],
+              [
+                -1.95,
+                2.05
+              ],
+              [
+                -1.05,
+                2.55
+              ],
+              [
+                0.0,
+                2.68
+              ],
+              [
+                1.05,
+                2.55
+              ],
+              [
+                1.95,
+                2.05
+              ],
+              [
+                2.45,
+                1.2
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "C1",
+      "value": "10 µF / 16 V",
+      "library_id": "11d1617b6c2a409ab2e4004bc1d3797c",
+      "library_revision": 1,
+      "mpn": "GRM31CR71C106KAC7L",
+      "manufacturer": "Murata",
+      "footprint": {
+        "name": "1206 · 3.2 × 1.6 mm",
+        "mount_type": "smd",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "smd",
+            "shape": "rect",
+            "x": -1.4,
+            "y": 0.0,
+            "width": 1.4,
+            "height": 1.8,
+            "angle_deg": 0.0,
+            "paste": true
+          },
+          {
+            "number": "2",
+            "kind": "smd",
+            "shape": "rect",
+            "x": 1.4,
+            "y": 0.0,
+            "width": 1.4,
+            "height": 1.8,
+            "angle_deg": 0.0,
+            "paste": true
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                -0.6,
+                1.24
+              ],
+              [
+                0.6,
+                1.24
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -0.6,
+                -1.24
+              ],
+              [
+                0.6,
+                -1.24
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "C2",
+      "value": "10 µF / 16 V",
+      "library_id": "11d1617b6c2a409ab2e4004bc1d3797c",
+      "library_revision": 1,
+      "mpn": "GRM31CR71C106KAC7L",
+      "manufacturer": "Murata",
+      "footprint": {
+        "name": "1206 · 3.2 × 1.6 mm",
+        "mount_type": "smd",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "smd",
+            "shape": "rect",
+            "x": -1.4,
+            "y": 0.0,
+            "width": 1.4,
+            "height": 1.8,
+            "angle_deg": 0.0,
+            "paste": true
+          },
+          {
+            "number": "2",
+            "kind": "smd",
+            "shape": "rect",
+            "x": 1.4,
+            "y": 0.0,
+            "width": 1.4,
+            "height": 1.8,
+            "angle_deg": 0.0,
+            "paste": true
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                -0.6,
+                1.24
+              ],
+              [
+                0.6,
+                1.24
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -0.6,
+                -1.24
+              ],
+              [
+                0.6,
+                -1.24
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "DD1",
+      "value": "Raspberry Pi Pico H",
+      "library_id": "da03d03840a94decabf2c7e79ce5e477",
+      "library_revision": 1,
+      "mpn": "SC0917",
+      "manufacturer": "Raspberry Pi",
+      "footprint": {
+        "name": "Pico H · 21 × 51 mm · 2×20 THT",
+        "mount_type": "tht",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "tht",
+            "shape": "rect",
+            "x": -8.89,
+            "y": 24.13,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "2",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": 21.59,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "3",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": 19.05,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "4",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": 16.51,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "5",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": 13.97,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "6",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": 11.43,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "7",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": 8.89,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "8",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": 6.35,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "9",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": 3.81,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "10",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": 1.27,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "11",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": -1.27,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "12",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": -3.81,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "13",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": -6.35,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "14",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": -8.89,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "15",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": -11.43,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "16",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": -13.97,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "17",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": -16.51,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "18",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": -19.05,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "19",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": -21.59,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "20",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -8.89,
+            "y": -24.13,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "21",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": -24.13,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "22",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": -21.59,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "23",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": -19.05,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "24",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": -16.51,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "25",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": -13.97,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "26",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": -11.43,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "27",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": -8.89,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "28",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": -6.35,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "29",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": -3.81,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "30",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": -1.27,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "31",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": 1.27,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "32",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": 3.81,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "33",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": 6.35,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "34",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": 8.89,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "35",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": 11.43,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "36",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": 13.97,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "37",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": 16.51,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "38",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": 19.05,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "39",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": 21.59,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          },
+          {
+            "number": "40",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 8.89,
+            "y": 24.13,
+            "width": 1.7,
+            "height": 1.7,
+            "angle_deg": 0,
+            "drill": 1.1
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                -10.6,
+                -25.5
+              ],
+              [
+                10.6,
+                -25.5
+              ],
+              [
+                10.6,
+                25.5
+              ],
+              [
+                4.5,
+                25.5
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -10.6,
+                -25.5
+              ],
+              [
+                -10.6,
+                25.5
+              ],
+              [
+                -4.5,
+                25.5
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -4.1,
+                25.2
+              ],
+              [
+                -4.1,
+                20.0
+              ],
+              [
+                4.1,
+                20.0
+              ],
+              [
+                4.1,
+                25.2
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -7.4,
+                24.65
+              ],
+              [
+                -7.4,
+                23.61
+              ],
+              [
+                -6.72,
+                24.13
+              ]
+            ],
+            "closed": true,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "S1",
+      "value": "SKHHALA010",
+      "library_id": "5b3b35e8983f48d69995dc663d441349",
+      "library_revision": 1,
+      "mpn": "SKHHALA010",
+      "manufacturer": "Alps Alpine",
+      "footprint": {
+        "name": "THT · 6×6 мм · шаг 6,5×4,5 мм",
+        "mount_type": "tht",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "tht",
+            "shape": "rect",
+            "x": -3.25,
+            "y": 2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          },
+          {
+            "number": "2",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 3.25,
+            "y": 2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          },
+          {
+            "number": "3",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -3.25,
+            "y": -2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          },
+          {
+            "number": "4",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 3.25,
+            "y": -2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                -3.0,
+                3.5
+              ],
+              [
+                3.0,
+                3.5
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -3.5
+              ],
+              [
+                3.0,
+                -3.5
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -1.05
+              ],
+              [
+                -3.0,
+                1.05
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                3.0,
+                -1.05
+              ],
+              [
+                3.0,
+                1.05
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -4.8,
+                2.64
+              ],
+              [
+                -4.8,
+                1.86
+              ],
+              [
+                -4.45,
+                2.25
+              ]
+            ],
+            "closed": true,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                1.75,
+                0.0
+              ],
+              [
+                1.69,
+                0.453
+              ],
+              [
+                1.516,
+                0.875
+              ],
+              [
+                1.237,
+                1.237
+              ],
+              [
+                0.875,
+                1.516
+              ],
+              [
+                0.453,
+                1.69
+              ],
+              [
+                0.0,
+                1.75
+              ],
+              [
+                -0.453,
+                1.69
+              ],
+              [
+                -0.875,
+                1.516
+              ],
+              [
+                -1.237,
+                1.237
+              ],
+              [
+                -1.516,
+                0.875
+              ],
+              [
+                -1.69,
+                0.453
+              ],
+              [
+                -1.75,
+                0.0
+              ],
+              [
+                -1.69,
+                -0.453
+              ],
+              [
+                -1.516,
+                -0.875
+              ],
+              [
+                -1.237,
+                -1.237
+              ],
+              [
+                -0.875,
+                -1.516
+              ],
+              [
+                -0.453,
+                -1.69
+              ],
+              [
+                0.0,
+                -1.75
+              ],
+              [
+                0.453,
+                -1.69
+              ],
+              [
+                0.875,
+                -1.516
+              ],
+              [
+                1.237,
+                -1.237
+              ],
+              [
+                1.516,
+                -0.875
+              ],
+              [
+                1.69,
+                -0.453
+              ]
+            ],
+            "closed": true,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "S2",
+      "value": "SKHHALA010",
+      "library_id": "5b3b35e8983f48d69995dc663d441349",
+      "library_revision": 1,
+      "mpn": "SKHHALA010",
+      "manufacturer": "Alps Alpine",
+      "footprint": {
+        "name": "THT · 6×6 мм · шаг 6,5×4,5 мм",
+        "mount_type": "tht",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "tht",
+            "shape": "rect",
+            "x": -3.25,
+            "y": 2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          },
+          {
+            "number": "2",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 3.25,
+            "y": 2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          },
+          {
+            "number": "3",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -3.25,
+            "y": -2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          },
+          {
+            "number": "4",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 3.25,
+            "y": -2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                -3.0,
+                3.5
+              ],
+              [
+                3.0,
+                3.5
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -3.5
+              ],
+              [
+                3.0,
+                -3.5
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -1.05
+              ],
+              [
+                -3.0,
+                1.05
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                3.0,
+                -1.05
+              ],
+              [
+                3.0,
+                1.05
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -4.8,
+                2.64
+              ],
+              [
+                -4.8,
+                1.86
+              ],
+              [
+                -4.45,
+                2.25
+              ]
+            ],
+            "closed": true,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                1.75,
+                0.0
+              ],
+              [
+                1.69,
+                0.453
+              ],
+              [
+                1.516,
+                0.875
+              ],
+              [
+                1.237,
+                1.237
+              ],
+              [
+                0.875,
+                1.516
+              ],
+              [
+                0.453,
+                1.69
+              ],
+              [
+                0.0,
+                1.75
+              ],
+              [
+                -0.453,
+                1.69
+              ],
+              [
+                -0.875,
+                1.516
+              ],
+              [
+                -1.237,
+                1.237
+              ],
+              [
+                -1.516,
+                0.875
+              ],
+              [
+                -1.69,
+                0.453
+              ],
+              [
+                -1.75,
+                0.0
+              ],
+              [
+                -1.69,
+                -0.453
+              ],
+              [
+                -1.516,
+                -0.875
+              ],
+              [
+                -1.237,
+                -1.237
+              ],
+              [
+                -0.875,
+                -1.516
+              ],
+              [
+                -0.453,
+                -1.69
+              ],
+              [
+                0.0,
+                -1.75
+              ],
+              [
+                0.453,
+                -1.69
+              ],
+              [
+                0.875,
+                -1.516
+              ],
+              [
+                1.237,
+                -1.237
+              ],
+              [
+                1.516,
+                -0.875
+              ],
+              [
+                1.69,
+                -0.453
+              ]
+            ],
+            "closed": true,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "S3",
+      "value": "SKHHALA010",
+      "library_id": "5b3b35e8983f48d69995dc663d441349",
+      "library_revision": 1,
+      "mpn": "SKHHALA010",
+      "manufacturer": "Alps Alpine",
+      "footprint": {
+        "name": "THT · 6×6 мм · шаг 6,5×4,5 мм",
+        "mount_type": "tht",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "tht",
+            "shape": "rect",
+            "x": -3.25,
+            "y": 2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          },
+          {
+            "number": "2",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 3.25,
+            "y": 2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          },
+          {
+            "number": "3",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -3.25,
+            "y": -2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          },
+          {
+            "number": "4",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 3.25,
+            "y": -2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                -3.0,
+                3.5
+              ],
+              [
+                3.0,
+                3.5
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -3.5
+              ],
+              [
+                3.0,
+                -3.5
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -1.05
+              ],
+              [
+                -3.0,
+                1.05
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                3.0,
+                -1.05
+              ],
+              [
+                3.0,
+                1.05
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -4.8,
+                2.64
+              ],
+              [
+                -4.8,
+                1.86
+              ],
+              [
+                -4.45,
+                2.25
+              ]
+            ],
+            "closed": true,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                1.75,
+                0.0
+              ],
+              [
+                1.69,
+                0.453
+              ],
+              [
+                1.516,
+                0.875
+              ],
+              [
+                1.237,
+                1.237
+              ],
+              [
+                0.875,
+                1.516
+              ],
+              [
+                0.453,
+                1.69
+              ],
+              [
+                0.0,
+                1.75
+              ],
+              [
+                -0.453,
+                1.69
+              ],
+              [
+                -0.875,
+                1.516
+              ],
+              [
+                -1.237,
+                1.237
+              ],
+              [
+                -1.516,
+                0.875
+              ],
+              [
+                -1.69,
+                0.453
+              ],
+              [
+                -1.75,
+                0.0
+              ],
+              [
+                -1.69,
+                -0.453
+              ],
+              [
+                -1.516,
+                -0.875
+              ],
+              [
+                -1.237,
+                -1.237
+              ],
+              [
+                -0.875,
+                -1.516
+              ],
+              [
+                -0.453,
+                -1.69
+              ],
+              [
+                0.0,
+                -1.75
+              ],
+              [
+                0.453,
+                -1.69
+              ],
+              [
+                0.875,
+                -1.516
+              ],
+              [
+                1.237,
+                -1.237
+              ],
+              [
+                1.516,
+                -0.875
+              ],
+              [
+                1.69,
+                -0.453
+              ]
+            ],
+            "closed": true,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "S4",
+      "value": "SKHHALA010",
+      "library_id": "5b3b35e8983f48d69995dc663d441349",
+      "library_revision": 1,
+      "mpn": "SKHHALA010",
+      "manufacturer": "Alps Alpine",
+      "footprint": {
+        "name": "THT · 6×6 мм · шаг 6,5×4,5 мм",
+        "mount_type": "tht",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "tht",
+            "shape": "rect",
+            "x": -3.25,
+            "y": 2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          },
+          {
+            "number": "2",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 3.25,
+            "y": 2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          },
+          {
+            "number": "3",
+            "kind": "tht",
+            "shape": "circle",
+            "x": -3.25,
+            "y": -2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          },
+          {
+            "number": "4",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 3.25,
+            "y": -2.25,
+            "width": 1.55,
+            "height": 1.55,
+            "angle_deg": 0,
+            "drill": 1.0
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                -3.0,
+                3.5
+              ],
+              [
+                3.0,
+                3.5
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -3.5
+              ],
+              [
+                3.0,
+                -3.5
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -1.05
+              ],
+              [
+                -3.0,
+                1.05
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                3.0,
+                -1.05
+              ],
+              [
+                3.0,
+                1.05
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -4.8,
+                2.64
+              ],
+              [
+                -4.8,
+                1.86
+              ],
+              [
+                -4.45,
+                2.25
+              ]
+            ],
+            "closed": true,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                1.75,
+                0.0
+              ],
+              [
+                1.69,
+                0.453
+              ],
+              [
+                1.516,
+                0.875
+              ],
+              [
+                1.237,
+                1.237
+              ],
+              [
+                0.875,
+                1.516
+              ],
+              [
+                0.453,
+                1.69
+              ],
+              [
+                0.0,
+                1.75
+              ],
+              [
+                -0.453,
+                1.69
+              ],
+              [
+                -0.875,
+                1.516
+              ],
+              [
+                -1.237,
+                1.237
+              ],
+              [
+                -1.516,
+                0.875
+              ],
+              [
+                -1.69,
+                0.453
+              ],
+              [
+                -1.75,
+                0.0
+              ],
+              [
+                -1.69,
+                -0.453
+              ],
+              [
+                -1.516,
+                -0.875
+              ],
+              [
+                -1.237,
+                -1.237
+              ],
+              [
+                -0.875,
+                -1.516
+              ],
+              [
+                -0.453,
+                -1.69
+              ],
+              [
+                0.0,
+                -1.75
+              ],
+              [
+                0.453,
+                -1.69
+              ],
+              [
+                0.875,
+                -1.516
+              ],
+              [
+                1.237,
+                -1.237
+              ],
+              [
+                1.516,
+                -0.875
+              ],
+              [
+                1.69,
+                -0.453
+              ]
+            ],
+            "closed": true,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "R1",
+      "value": "4,7 kΩ",
+      "library_id": "13d0f37bdbb24e18a55ef10e0fb4a584",
+      "library_revision": 1,
+      "mpn": "RC1206FR-074K7L",
+      "manufacturer": "Yageo",
+      "footprint": {
+        "name": "1206 · 3.2 × 1.6 mm",
+        "mount_type": "smd",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "smd",
+            "shape": "rect",
+            "x": -1.4,
+            "y": 0.0,
+            "width": 1.4,
+            "height": 1.8,
+            "angle_deg": 0.0,
+            "paste": true
+          },
+          {
+            "number": "2",
+            "kind": "smd",
+            "shape": "rect",
+            "x": 1.4,
+            "y": 0.0,
+            "width": 1.4,
+            "height": 1.8,
+            "angle_deg": 0.0,
+            "paste": true
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                -0.6,
+                1.24
+              ],
+              [
+                0.6,
+                1.24
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -0.6,
+                -1.24
+              ],
+              [
+                0.6,
+                -1.24
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "R2",
+      "value": "4,7 kΩ",
+      "library_id": "13d0f37bdbb24e18a55ef10e0fb4a584",
+      "library_revision": 1,
+      "mpn": "RC1206FR-074K7L",
+      "manufacturer": "Yageo",
+      "footprint": {
+        "name": "1206 · 3.2 × 1.6 mm",
+        "mount_type": "smd",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "smd",
+            "shape": "rect",
+            "x": -1.4,
+            "y": 0.0,
+            "width": 1.4,
+            "height": 1.8,
+            "angle_deg": 0.0,
+            "paste": true
+          },
+          {
+            "number": "2",
+            "kind": "smd",
+            "shape": "rect",
+            "x": 1.4,
+            "y": 0.0,
+            "width": 1.4,
+            "height": 1.8,
+            "angle_deg": 0.0,
+            "paste": true
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                -0.6,
+                1.24
+              ],
+              [
+                0.6,
+                1.24
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -0.6,
+                -1.24
+              ],
+              [
+                0.6,
+                -1.24
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "C3",
+      "value": "100 nF",
+      "library_id": "26db09eb55c448f4b57685232bbae9c7",
+      "library_revision": 1,
+      "mpn": "CL31B104KBCNNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "footprint": {
+        "name": "1206 · 3.2 × 1.6 mm",
+        "mount_type": "smd",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "smd",
+            "shape": "rect",
+            "x": -1.4,
+            "y": 0.0,
+            "width": 1.4,
+            "height": 1.8,
+            "angle_deg": 0.0,
+            "paste": true
+          },
+          {
+            "number": "2",
+            "kind": "smd",
+            "shape": "rect",
+            "x": 1.4,
+            "y": 0.0,
+            "width": 1.4,
+            "height": 1.8,
+            "angle_deg": 0.0,
+            "paste": true
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                -0.6,
+                1.24
+              ],
+              [
+                0.6,
+                1.24
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -0.6,
+                -1.24
+              ],
+              [
+                0.6,
+                -1.24
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "DA1",
+      "value": "RRD-102 V2.0",
+      "library_id": "85a22e9637d543968d7f78322907f1a4",
+      "library_revision": 1,
+      "mpn": "RRD-102 V2.0",
+      "manufacturer": "Xunheng Electronics",
+      "footprint": {
+        "name": "102BC · 11 × 11 mm · P2.00",
+        "mount_type": "smd",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "smd",
+            "shape": "rect",
+            "x": -5.55,
+            "y": 4.0,
+            "width": 2.5,
+            "height": 1.25,
+            "angle_deg": 0.0,
+            "paste": true
+          },
+          {
+            "number": "2",
+            "kind": "smd",
+            "shape": "rect",
+            "x": -5.55,
+            "y": 2.0,
+            "width": 2.5,
+            "height": 1.25,
+            "angle_deg": 0.0,
+            "paste": true
+          },
+          {
+            "number": "3",
+            "kind": "smd",
+            "shape": "rect",
+            "x": -5.55,
+            "y": 0.0,
+            "width": 2.5,
+            "height": 1.25,
+            "angle_deg": 0.0,
+            "paste": true
+          },
+          {
+            "number": "4",
+            "kind": "smd",
+            "shape": "rect",
+            "x": -5.55,
+            "y": -2.0,
+            "width": 2.5,
+            "height": 1.25,
+            "angle_deg": 0.0,
+            "paste": true
+          },
+          {
+            "number": "5",
+            "kind": "smd",
+            "shape": "rect",
+            "x": -5.55,
+            "y": -4.0,
+            "width": 2.5,
+            "height": 1.25,
+            "angle_deg": 0.0,
+            "paste": true
+          },
+          {
+            "number": "6",
+            "kind": "smd",
+            "shape": "rect",
+            "x": 5.55,
+            "y": -4.0,
+            "width": 2.5,
+            "height": 1.25,
+            "angle_deg": 0.0,
+            "paste": true
+          },
+          {
+            "number": "7",
+            "kind": "smd",
+            "shape": "rect",
+            "x": 5.55,
+            "y": -2.0,
+            "width": 2.5,
+            "height": 1.25,
+            "angle_deg": 0.0,
+            "paste": true
+          },
+          {
+            "number": "8",
+            "kind": "smd",
+            "shape": "rect",
+            "x": 5.55,
+            "y": 0.0,
+            "width": 2.5,
+            "height": 1.25,
+            "angle_deg": 0.0,
+            "paste": true
+          },
+          {
+            "number": "9",
+            "kind": "smd",
+            "shape": "rect",
+            "x": 5.55,
+            "y": 2.0,
+            "width": 2.5,
+            "height": 1.25,
+            "angle_deg": 0.0,
+            "paste": true
+          },
+          {
+            "number": "10",
+            "kind": "smd",
+            "shape": "rect",
+            "x": 5.55,
+            "y": 4.0,
+            "width": 2.5,
+            "height": 1.25,
+            "angle_deg": 0.0,
+            "paste": true
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                -5.65,
+                5.25
+              ],
+              [
+                -5.65,
+                5.75
+              ],
+              [
+                5.65,
+                5.75
+              ],
+              [
+                5.65,
+                5.25
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -5.65,
+                -5.25
+              ],
+              [
+                -5.65,
+                -5.75
+              ],
+              [
+                5.65,
+                -5.75
+              ],
+              [
+                5.65,
+                -5.25
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -8.0,
+                4.55
+              ],
+              [
+                -8.0,
+                3.45
+              ],
+              [
+                -7.55,
+                4.0
+              ]
+            ],
+            "closed": true,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -3.4,
+                -5.05
+              ],
+              [
+                3.4,
+                -5.05
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "X1",
+      "value": "ANT · 0,75 m",
+      "library_id": "6a5241f240f446a5b4e242b47115cab1",
+      "library_revision": 1,
+      "mpn": "FM-WIRE-750",
+      "manufacturer": "По проекту",
+      "footprint": {
+        "name": "Провод · PTH Ø1.1 mm",
+        "mount_type": "tht",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 2.25,
+            "height": 2.25,
+            "angle_deg": 0,
+            "drill": 1.1
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                1.7,
+                0.0
+              ],
+              [
+                1.6673,
+                0.3317
+              ],
+              [
+                1.5706,
+                0.6506
+              ],
+              [
+                1.4135,
+                0.9445
+              ],
+              [
+                1.2021,
+                1.2021
+              ],
+              [
+                0.9445,
+                1.4135
+              ],
+              [
+                0.6506,
+                1.5706
+              ],
+              [
+                0.3317,
+                1.6673
+              ],
+              [
+                0.0,
+                1.7
+              ],
+              [
+                -0.3317,
+                1.6673
+              ],
+              [
+                -0.6506,
+                1.5706
+              ],
+              [
+                -0.9445,
+                1.4135
+              ],
+              [
+                -1.2021,
+                1.2021
+              ],
+              [
+                -1.4135,
+                0.9445
+              ],
+              [
+                -1.5706,
+                0.6506
+              ],
+              [
+                -1.6673,
+                0.3317
+              ],
+              [
+                -1.7,
+                0.0
+              ],
+              [
+                -1.6673,
+                -0.3317
+              ],
+              [
+                -1.5706,
+                -0.6506
+              ],
+              [
+                -1.4135,
+                -0.9445
+              ],
+              [
+                -1.2021,
+                -1.2021
+              ],
+              [
+                -0.9445,
+                -1.4135
+              ],
+              [
+                -0.6506,
+                -1.5706
+              ],
+              [
+                -0.3317,
+                -1.6673
+              ],
+              [
+                0.0,
+                -1.7
+              ],
+              [
+                0.3317,
+                -1.6673
+              ],
+              [
+                0.6506,
+                -1.5706
+              ],
+              [
+                0.9445,
+                -1.4135
+              ],
+              [
+                1.2021,
+                -1.2021
+              ],
+              [
+                1.4135,
+                -0.9445
+              ],
+              [
+                1.5706,
+                -0.6506
+              ],
+              [
+                1.6673,
+                -0.3317
+              ]
+            ],
+            "closed": true,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "C4",
+      "value": "220 µF / 16 V",
+      "library_id": "eae38f2d2c9b4379af7d39a9a9c2d1bf",
+      "library_revision": 1,
+      "mpn": "EEUFR1C221",
+      "manufacturer": "Panasonic Industry",
+      "footprint": {
+        "name": "Радиальный · Ø6.3 mm · P2.50 mm",
+        "mount_type": "tht",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "tht",
+            "shape": "rect",
+            "x": -1.25,
+            "y": 0.0,
+            "width": 1.4,
+            "height": 1.4,
+            "angle_deg": 0,
+            "drill": 0.85
+          },
+          {
+            "number": "2",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 1.25,
+            "y": 0.0,
+            "width": 1.4,
+            "height": 1.4,
+            "angle_deg": 0,
+            "drill": 0.85
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                3.35,
+                0.0
+              ],
+              [
+                3.2856,
+                0.6536
+              ],
+              [
+                3.095,
+                1.282
+              ],
+              [
+                2.7854,
+                1.8612
+              ],
+              [
+                2.3688,
+                2.3688
+              ],
+              [
+                1.8612,
+                2.7854
+              ],
+              [
+                1.282,
+                3.095
+              ],
+              [
+                0.6536,
+                3.2856
+              ],
+              [
+                0.0,
+                3.35
+              ],
+              [
+                -0.6536,
+                3.2856
+              ],
+              [
+                -1.282,
+                3.095
+              ],
+              [
+                -1.8612,
+                2.7854
+              ],
+              [
+                -2.3688,
+                2.3688
+              ],
+              [
+                -2.7854,
+                1.8612
+              ],
+              [
+                -3.095,
+                1.282
+              ],
+              [
+                -3.2856,
+                0.6536
+              ],
+              [
+                -3.35,
+                0.0
+              ],
+              [
+                -3.2856,
+                -0.6536
+              ],
+              [
+                -3.095,
+                -1.282
+              ],
+              [
+                -2.7854,
+                -1.8612
+              ],
+              [
+                -2.3688,
+                -2.3688
+              ],
+              [
+                -1.8612,
+                -2.7854
+              ],
+              [
+                -1.282,
+                -3.095
+              ],
+              [
+                -0.6536,
+                -3.2856
+              ],
+              [
+                0.0,
+                -3.35
+              ],
+              [
+                0.6536,
+                -3.2856
+              ],
+              [
+                1.282,
+                -3.095
+              ],
+              [
+                1.8612,
+                -2.7854
+              ],
+              [
+                2.3688,
+                -2.3688
+              ],
+              [
+                2.7854,
+                -1.8612
+              ],
+              [
+                3.095,
+                -1.282
+              ],
+              [
+                3.2856,
+                -0.6536
+              ]
+            ],
+            "closed": true,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -4.5,
+                0.0
+              ],
+              [
+                -3.65,
+                0.0
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -4.075,
+                -0.425
+              ],
+              [
+                -4.075,
+                0.425
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "C5",
+      "value": "220 µF / 16 V",
+      "library_id": "eae38f2d2c9b4379af7d39a9a9c2d1bf",
+      "library_revision": 1,
+      "mpn": "EEUFR1C221",
+      "manufacturer": "Panasonic Industry",
+      "footprint": {
+        "name": "Радиальный · Ø6.3 mm · P2.50 mm",
+        "mount_type": "tht",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "tht",
+            "shape": "rect",
+            "x": -1.25,
+            "y": 0.0,
+            "width": 1.4,
+            "height": 1.4,
+            "angle_deg": 0,
+            "drill": 0.85
+          },
+          {
+            "number": "2",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 1.25,
+            "y": 0.0,
+            "width": 1.4,
+            "height": 1.4,
+            "angle_deg": 0,
+            "drill": 0.85
+          }
+        ],
+        "holes": [],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                3.35,
+                0.0
+              ],
+              [
+                3.2856,
+                0.6536
+              ],
+              [
+                3.095,
+                1.282
+              ],
+              [
+                2.7854,
+                1.8612
+              ],
+              [
+                2.3688,
+                2.3688
+              ],
+              [
+                1.8612,
+                2.7854
+              ],
+              [
+                1.282,
+                3.095
+              ],
+              [
+                0.6536,
+                3.2856
+              ],
+              [
+                0.0,
+                3.35
+              ],
+              [
+                -0.6536,
+                3.2856
+              ],
+              [
+                -1.282,
+                3.095
+              ],
+              [
+                -1.8612,
+                2.7854
+              ],
+              [
+                -2.3688,
+                2.3688
+              ],
+              [
+                -2.7854,
+                1.8612
+              ],
+              [
+                -3.095,
+                1.282
+              ],
+              [
+                -3.2856,
+                0.6536
+              ],
+              [
+                -3.35,
+                0.0
+              ],
+              [
+                -3.2856,
+                -0.6536
+              ],
+              [
+                -3.095,
+                -1.282
+              ],
+              [
+                -2.7854,
+                -1.8612
+              ],
+              [
+                -2.3688,
+                -2.3688
+              ],
+              [
+                -1.8612,
+                -2.7854
+              ],
+              [
+                -1.282,
+                -3.095
+              ],
+              [
+                -0.6536,
+                -3.2856
+              ],
+              [
+                0.0,
+                -3.35
+              ],
+              [
+                0.6536,
+                -3.2856
+              ],
+              [
+                1.282,
+                -3.095
+              ],
+              [
+                1.8612,
+                -2.7854
+              ],
+              [
+                2.3688,
+                -2.3688
+              ],
+              [
+                2.7854,
+                -1.8612
+              ],
+              [
+                3.095,
+                -1.282
+              ],
+              [
+                3.2856,
+                -0.6536
+              ]
+            ],
+            "closed": true,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -4.5,
+                0.0
+              ],
+              [
+                -3.65,
+                0.0
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -4.075,
+                -0.425
+              ],
+              [
+                -4.075,
+                0.425
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    },
+    {
+      "ref": "X2",
+      "value": "SJ1-3523N",
+      "library_id": "3c1e8a4fabeb40adad4ae61ca5e38697",
+      "library_revision": 2,
+      "mpn": "SJ1-3523N",
+      "manufacturer": "Same Sky",
+      "footprint": {
+        "name": "TRS 3.5 mm · 14 × 12 mm · PTH Ø1.8 mm",
+        "mount_type": "tht",
+        "pads": [
+          {
+            "number": "1",
+            "kind": "tht",
+            "shape": "rect",
+            "x": -0.5,
+            "y": 0.0,
+            "width": 2.4,
+            "height": 2.4,
+            "angle_deg": 0,
+            "drill": 1.8
+          },
+          {
+            "number": "2",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 4.5,
+            "y": -5.0,
+            "width": 2.4,
+            "height": 2.4,
+            "angle_deg": 0,
+            "drill": 1.8
+          },
+          {
+            "number": "3",
+            "kind": "tht",
+            "shape": "circle",
+            "x": 4.5,
+            "y": 5.0,
+            "width": 2.4,
+            "height": 2.4,
+            "angle_deg": 0,
+            "drill": 1.8
+          }
+        ],
+        "holes": [
+          {
+            "x": -3.0,
+            "y": 5.0,
+            "kind": "npth",
+            "shape": "circle",
+            "width": 1.2,
+            "drill": 1.2
+          },
+          {
+            "x": -0.5,
+            "y": 5.0,
+            "kind": "npth",
+            "shape": "circle",
+            "width": 1.2,
+            "drill": 1.2
+          },
+          {
+            "x": -3.0,
+            "y": -5.0,
+            "kind": "npth",
+            "shape": "circle",
+            "width": 1.2,
+            "drill": 1.2
+          },
+          {
+            "x": -0.5,
+            "y": -5.0,
+            "kind": "npth",
+            "shape": "circle",
+            "width": 1.2,
+            "drill": 1.2
+          },
+          {
+            "x": 4.5,
+            "y": 0.0,
+            "kind": "npth",
+            "shape": "circle",
+            "width": 1.2,
+            "drill": 1.2
+          }
+        ],
+        "silkscreen": [
+          {
+            "points": [
+              [
+                -3.9,
+                6.65
+              ],
+              [
+                7.25,
+                6.65
+              ],
+              [
+                7.25,
+                -6.65
+              ],
+              [
+                -3.9,
+                -6.65
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -3.9,
+                4.15
+              ],
+              [
+                -3.9,
+                3.15
+              ],
+              [
+                -6.65,
+                3.15
+              ],
+              [
+                -6.65,
+                -3.15
+              ],
+              [
+                -3.9,
+                -3.15
+              ],
+              [
+                -3.9,
+                -4.15
+              ]
+            ],
+            "closed": false,
+            "width_mm": 0.2
+          },
+          {
+            "points": [
+              [
+                -2.8,
+                0.55
+              ],
+              [
+                -2.8,
+                -0.55
+              ],
+              [
+                -2.28,
+                0.0
+              ]
+            ],
+            "closed": true,
+            "width_mm": 0.2
+          }
+        ],
+        "warnings": []
+      },
+      "fabrication": {
+        "id": "fr4-2l-standard",
+        "name": "FR-4 · 2 слоя · 35 мкм",
+        "revision": 1,
+        "builtin": true,
+        "notes": "Стартовый профиль для жёсткой платы FR-4 с зелёной маской и белой маркировкой. Для плотного монтажа или другого производства создайте отдельный профиль.",
+        "scope": {
+          "material": "FR-4",
+          "layers": 2,
+          "nominal_outer_copper_um": 35,
+          "soldermask": "green",
+          "silkscreen": "white",
+          "assembly": "normal clearance-fit THT and conventional SMT"
+        },
+        "parameters": {
+          "pth_add_mm": 0.25,
+          "pth_hole_growth_mm": 0,
+          "min_drill_mm": 0.5,
+          "annular_mm": 0.25,
+          "npth_add_mm": 0,
+          "min_npth_drill_mm": 0.5,
+          "min_hole_spacing_mm": 0.45,
+          "min_copper_gap_mm": 0.2,
+          "min_hole_copper_gap_mm": 0.25,
+          "smd_toe_mm": 0.2,
+          "smd_heel_mm": 0.1,
+          "smd_side_mm": 0.05,
+          "smd_land_growth_mm": 0,
+          "min_smd_pad_mm": 0.25,
+          "mask_expansion_mm": 0.05,
+          "min_mask_web_mm": 0.12,
+          "paste_reduction_mm": 0,
+          "board_thickness_mm": 1.6,
+          "min_trace_width_mm": 0.2,
+          "min_copper_to_board_edge_mm": 0.5,
+          "via_drill_mm": 0.3,
+          "via_annular_mm": 0.2,
+          "min_silk_line_width_mm": 0.15,
+          "min_silk_text_height_mm": 1.0,
+          "min_silk_to_pad_mm": 0.15
+        },
+        "sources": [
+          "https://www.rezonit.ru/pcb/odnostoronnie-i-dvustoronnie/serial/",
+          "https://jlcpcb.com/capabilities/Capabilities",
+          "https://jlcpcb.com/blog/through-hole-soldering-guide",
+          "https://www.pcbway.com/capabilities.html",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/",
+          "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/",
+          "https://www.ipc.org/TOC/IPC-7352-TOC.pdf",
+          "https://sma.nasa.gov/news/articles/newsitem/2017/09/07/printed-circuit-board-assessments-at-nasa-drive-update-to-industry-standard"
+        ]
+      },
+      "placement": null,
+      "sheet_index": 0
+    }
+  ],
+  "nets": [
+    {
+      "name": "VSYS",
+      "class": "power",
+      "pads": [
+        {
+          "ref": "C1",
+          "number": "1"
+        },
+        {
+          "ref": "DA2",
+          "number": "2"
+        },
+        {
+          "ref": "DD1",
+          "number": "39"
+        }
+      ]
+    },
+    {
+      "name": "+3V0",
+      "class": "power",
+      "pads": [
+        {
+          "ref": "C2",
+          "number": "1"
+        },
+        {
+          "ref": "C3",
+          "number": "1"
+        },
+        {
+          "ref": "DA1",
+          "number": "5"
+        },
+        {
+          "ref": "DA2",
+          "number": "3"
+        },
+        {
+          "ref": "R1",
+          "number": "1"
+        },
+        {
+          "ref": "R2",
+          "number": "1"
+        }
+      ]
+    },
+    {
+      "name": "GND",
+      "class": "ground",
+      "pads": [
+        {
+          "ref": "C1",
+          "number": "2"
+        },
+        {
+          "ref": "C2",
+          "number": "2"
+        },
+        {
+          "ref": "C3",
+          "number": "2"
+        },
+        {
+          "ref": "DA1",
+          "number": "6"
+        },
+        {
+          "ref": "DA2",
+          "number": "1"
+        },
+        {
+          "ref": "DD1",
+          "number": "13"
+        },
+        {
+          "ref": "DD1",
+          "number": "18"
+        },
+        {
+          "ref": "DD1",
+          "number": "23"
+        },
+        {
+          "ref": "DD1",
+          "number": "28"
+        },
+        {
+          "ref": "DD1",
+          "number": "3"
+        },
+        {
+          "ref": "DD1",
+          "number": "38"
+        },
+        {
+          "ref": "DD1",
+          "number": "8"
+        },
+        {
+          "ref": "S1",
+          "number": "3"
+        },
+        {
+          "ref": "S1",
+          "number": "4"
+        },
+        {
+          "ref": "S2",
+          "number": "3"
+        },
+        {
+          "ref": "S2",
+          "number": "4"
+        },
+        {
+          "ref": "S3",
+          "number": "3"
+        },
+        {
+          "ref": "S3",
+          "number": "4"
+        },
+        {
+          "ref": "S4",
+          "number": "3"
+        },
+        {
+          "ref": "S4",
+          "number": "4"
+        },
+        {
+          "ref": "X2",
+          "number": "1"
+        }
+      ]
+    },
+    {
+      "name": "I2C_SDA",
+      "class": "signal",
+      "pads": [
+        {
+          "ref": "DA1",
+          "number": "1"
+        },
+        {
+          "ref": "DD1",
+          "number": "6"
+        },
+        {
+          "ref": "R1",
+          "number": "2"
+        }
+      ]
+    },
+    {
+      "name": "I2C_SCL",
+      "class": "signal",
+      "pads": [
+        {
+          "ref": "DA1",
+          "number": "2"
+        },
+        {
+          "ref": "DD1",
+          "number": "7"
+        },
+        {
+          "ref": "R2",
+          "number": "2"
+        }
+      ]
+    },
+    {
+      "name": "TUNE_DN",
+      "class": "signal",
+      "pads": [
+        {
+          "ref": "DD1",
+          "number": "14"
+        },
+        {
+          "ref": "S1",
+          "number": "1"
+        },
+        {
+          "ref": "S1",
+          "number": "2"
+        }
+      ]
+    },
+    {
+      "name": "TUNE_UP",
+      "class": "signal",
+      "pads": [
+        {
+          "ref": "DD1",
+          "number": "15"
+        },
+        {
+          "ref": "S2",
+          "number": "1"
+        },
+        {
+          "ref": "S2",
+          "number": "2"
+        }
+      ]
+    },
+    {
+      "name": "VOL_DN",
+      "class": "signal",
+      "pads": [
+        {
+          "ref": "DD1",
+          "number": "16"
+        },
+        {
+          "ref": "S3",
+          "number": "1"
+        },
+        {
+          "ref": "S3",
+          "number": "2"
+        }
+      ]
+    },
+    {
+      "name": "VOL_UP",
+      "class": "signal",
+      "pads": [
+        {
+          "ref": "DD1",
+          "number": "17"
+        },
+        {
+          "ref": "S4",
+          "number": "1"
+        },
+        {
+          "ref": "S4",
+          "number": "2"
+        }
+      ]
+    },
+    {
+      "name": "FM_ANT",
+      "class": "analog",
+      "pads": [
+        {
+          "ref": "DA1",
+          "number": "10"
+        },
+        {
+          "ref": "X1",
+          "number": "1"
+        }
+      ]
+    },
+    {
+      "name": "AF_L",
+      "class": "analog",
+      "pads": [
+        {
+          "ref": "C4",
+          "number": "1"
+        },
+        {
+          "ref": "DA1",
+          "number": "7"
+        }
+      ]
+    },
+    {
+      "name": "AF_R",
+      "class": "analog",
+      "pads": [
+        {
+          "ref": "C5",
+          "number": "1"
+        },
+        {
+          "ref": "DA1",
+          "number": "8"
+        }
+      ]
+    },
+    {
+      "name": "HP_L",
+      "class": "analog",
+      "pads": [
+        {
+          "ref": "C4",
+          "number": "2"
+        },
+        {
+          "ref": "X2",
+          "number": "2"
+        }
+      ]
+    },
+    {
+      "name": "HP_R",
+      "class": "analog",
+      "pads": [
+        {
+          "ref": "C5",
+          "number": "2"
+        },
+        {
+          "ref": "X2",
+          "number": "3"
+        }
+      ]
+    }
+  ]
+}

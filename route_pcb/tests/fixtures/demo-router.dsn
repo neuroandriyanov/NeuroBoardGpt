@@ -1,0 +1,32 @@
+(pcb demo-router
+  (resolution mil 1000)
+  (structure
+    (boundary (rect pcb 0 0 4000 3200))
+    (layer Top (type signal))
+    (layer Gnd (type power) (use_net GND))
+    (layer Pwr (type power) (use_net VCC))
+    (layer Bottom (type signal))
+    (via VIA)
+    (grid via 2)
+    (grid wire 2)
+    (rule (width 8) (clearance 8))
+    (plane VCC (polygon Pwr 0 200 200 800 200 800 800 200 800))
+    (keepout (rect Top 300 2600 800 3000))
+  )
+  (placement
+    (component Probe (place IC1 2100 1100 front 90))
+    (component Terminal (place J1 3000 1650 front 0) (place J2 1450 1100 front 0) (place J3 3100 650 front 0))
+  )
+  (library
+    (image Probe (outline (rect Top -150 -80 150 80))
+      (pin SMD 1 -100 0) (pin SMD (rotate 90) 2 0 0) (pin SMD 3 100 0))
+    (image Terminal (pin SMD 1 0 0))
+    (padstack SMD (shape (rect Top -35 -15 35 15)))
+    (padstack VIA (shape (circle Top 32)) (shape (circle Bottom 32)))
+  )
+  (network
+    (net SIG (pins IC1-1 J1-1))
+    (net GND (pins IC1-2 J2-1))
+    (net VCC (pins IC1-3 J3-1))
+  )
+)

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "BrawserGpt · Закупка компонентов",
+  "version": "1.1.0",
+  "description": "Подключает закреплённую вкладку AliExpress.ru к локальному MCP закупок.",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAl/9QX4+5U5XfJ7bZ+/qXwz/L8mpThRJZzw92SfRuc0TcAUpoECp34C2bOaaZ5dULHgSFVo2h1g1dLOLi9XfcUlyRg/GpFZ8KkLJrQAW8B1H/pQfUxF2k1ZzahsCSiOlZsDiE8GgzKmZrnG9qiwYaNGrVh+qDFvEycA3V1PenbZQF0X/K6FmkzA4+EseTa2uEKcCkNcX2hEZgJRalBuzsvtmwPszQybW8BxR8mlVWQ8m04OnGBOMkRi9hUDqwHASsV8zlXYtVJP4Q0pjS2M+mtxAVvJ8VugDNL/Z2sHkLc6r8WwRpUCCdzGqyphOymO1rhk7MnZDsvUwjzXZStH+cRQIDAQAB",
+  "permissions": [
+    "storage",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://aliexpress.ru/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "worker.mjs",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "BrawserGpt · Закупка компонентов"
+  }
+}

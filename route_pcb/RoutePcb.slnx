@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/RoutePcb.Core/RoutePcb.Core.csproj" />
+  <Project Path="src/RoutePcb.Desktop/RoutePcb.Desktop.csproj" />
+  <Project Path="src/RoutePcb.Mcp/RoutePcb.Mcp.csproj" />
+  <Project Path="tests/RoutePcb.Tests/RoutePcb.Tests.csproj" />
+  <Project Path="tests/RoutePcb.Rendering.Tests/RoutePcb.Rendering.Tests.csproj" />
+</Solution>

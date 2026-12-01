@@ -1,0 +1,8 @@
+{
+  "name": "pcb-library-step-preview",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "occt-import-js": "0.0.23"
+  }
+}

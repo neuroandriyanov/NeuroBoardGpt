@@ -1,0 +1,165 @@
+{
+  "passives": {
+    "label": "Пассивные компоненты",
+    "types": {
+      "resistors": ["Резисторы", "resistor шунт потенциометр аттенюатор резисторная сборка"],
+      "capacitors": ["Конденсаторы", "capacitor MLCC тантал электролит суперконденсатор"],
+      "inductors": ["Дроссели и индуктивности", "inductor дроссель катушка феррит bead ferrite"],
+      "transformers": ["Трансформаторы", "transformer pulse токовый импульсный синфазный"],
+      "emi_filters": ["Фильтры помех", "EMI EMC LC RC сетевой фильтр подавление помех"]
+    }
+  },
+  "analog": {
+    "label": "Аналоговые ИС",
+    "aliases": "аналоговые сигналы",
+    "types": {
+      "amplifiers": ["Усилители", "op amp opamp ОУ операционный инструментальный дифференциальный current sense усилитель тока PGA"],
+      "comparators": ["Компараторы", "comparator компоратор порог threshold"],
+      "adc": ["АЦП", "ADC аналого-цифровой преобразователь data converter"],
+      "dac": ["ЦАП", "DAC цифро-аналоговый преобразователь data converter"],
+      "signal_switches": ["Аналоговые ключи", "analog switch mux demux аналоговый мультиплексор коммутатор"],
+      "references": ["Источники опорного напряжения", "voltage reference ИОН опора bandgap shunt"],
+      "analog_frontends": ["Аналоговые преобразователи", "аналоговые тракты AFE front end кодек codec активный фильтр детектор демодулятор аудио"]
+    }
+  },
+  "power": {
+    "label": "Электропитание",
+    "types": {
+      "linear_regulators": ["Линейные стабилизаторы", "LDO linear regulator линейный регулятор стабилизатор"],
+      "dc_dc": ["DC/DC и ШИМ-контроллеры", "DC/DC-преобразователи DC-DC buck boost buck-boost SEPIC инвертирующий импульсный стабилизатор регулятор модуль"],
+      "ac_dc": ["AC/DC-преобразователи", "AC-DC flyback сетевой БП блок питания контроллер модуль"],
+      "battery_management": ["Управление аккумуляторами", "charger BMS fuel gauge батарея аккумулятор зарядка расчёт заряда battery"],
+      "power_monitors": ["Контроль питания", "supervisor reset power good sequencer супервизор монитор питания детектор напряжения"],
+      "pmics": ["ИС управления питанием", "PMIC power management контроллер питания многоканальный"],
+      "power_sources": ["Батареи и источники", "battery cell аккумулятор гальванический элемент источник питания"]
+    }
+  },
+  "drive": {
+    "label": "Силовые драйверы",
+    "aliases": "управление нагрузкой",
+    "types": {
+      "motor_drivers": ["Драйверы двигателей", "motor driver H-bridge полумост H-мост Н-мост двигатель шпиндель BLDC шаговый"],
+      "gate_drivers": ["Драйверы затворов", "gate driver MOSFET IGBT high-side low-side затвор верхнее плечо"],
+      "load_switches": ["Силовые ключи", "load switch high-side low-side SSR твердотельное реле ключ нагрузки соленоид"],
+      "led_drivers": ["Драйверы светодиодов", "LED driver constant current драйвер светодиодов подсветка"]
+    }
+  },
+  "servo": {
+    "label": "Сервоприводы",
+    "aliases": "сервопривод сервоось servo drive motion control ЧПУ CNC",
+    "types": {
+      "servo_control_connectors": ["Разъёмы управления", "управление сервоприводом сигналы servo connector CN1 D-Sub"]
+    }
+  },
+  "discrete": {
+    "label": "Диоды и транзисторы",
+    "types": {
+      "diodes": ["Диоды и выпрямители", "diode rectifier rectifier bridge Schottky Шоттки стабилитрон zener диодный мост"],
+      "bjts": ["Биполярные транзисторы", "BJT NPN PNP Darlington Дарлингтон"],
+      "fets": ["Полевые транзисторы и IGBT", "MOSFET мосфет JFET GaN SiC IGBT полевой транзистор"],
+      "thyristors": ["Тиристоры и симисторы", "SCR triac транзистор симистор тиристор"]
+    }
+  },
+  "protection": {
+    "label": "Защита цепей",
+    "types": {
+      "surge_esd": ["TVS, варисторы и ЭСР", "защита от импульсов TVS ESD MOV варистор супрессор разрядник GDT surge"],
+      "fuses": ["Предохранители", "fuse PPTC PTC полифьюз плавкий самовосстанавливающийся термопредохранитель"],
+      "electronic_protection": ["Электронная защита", "eFuse hot swap reverse polarity идеальный диод переполюсовка перегрузка"]
+    }
+  },
+  "logic": {
+    "label": "Цифровая логика",
+    "types": {
+      "logic_gates": ["Логические элементы", "logic gate AND OR NAND NOR XOR NOT инвертор вентили логика"],
+      "sequential_logic": ["Триггеры, регистры, счётчики", "flip-flop latch counter регистр защёлка делитель"],
+      "buffers_level_shifters": ["Буферы и трансляторы", "буферы и уровни buffer transceiver level shifter translator драйвер шины преобразователь уровней"],
+      "digital_mux": ["Мультиплексоры и декодеры", "digital mux demux encoder decoder цифровой селектор дешифратор"]
+    }
+  },
+  "controllers": {
+    "label": "Вычислительные ИС и память",
+    "types": {
+      "microcontrollers": ["Микроконтроллеры", "MCU DSC ARM STM32 AVR PIC микроконтроллер"],
+      "processors": ["Процессоры и SoC", "MPU DSP SoC процессор микропроцессор"],
+      "programmable_logic": ["ПЛИС", "FPGA CPLD PLD программируемая логика программируемый"],
+      "memory": ["Память", "микросхемы памяти EEPROM Flash SRAM DRAM FRAM MRAM eMMC ROM"],
+      "security": ["Микросхемы безопасности", "TPM secure element authentication криптопроцессор аутентификация"]
+    }
+  },
+  "interfaces": {
+    "label": "Интерфейсы и развязка",
+    "types": {
+      "serial_transceivers": ["Приёмопередатчики", "transceiver RS-232 RS232 RS-422 RS422 RS-485 RS485 CAN LIN LVDS UART"],
+      "bus_controllers": ["Контроллеры шин", "I2C I²C SPI I3C GPIO мост bridge расширитель интерфейс"],
+      "network_phy": ["Ethernet и сетевые ИС", "Ethernet PHY network switch MAC сетевой"],
+      "usb_interfaces": ["USB-интерфейсы", "USB PD Type-C hub мост USB контроллер USB"],
+      "isolators": ["Изоляторы и оптопары", "isolation isolator digital isolator оптопара optocoupler гальваническая развязка"]
+    }
+  },
+  "timing": {
+    "label": "Тактирование и таймеры",
+    "aliases": "частота и время",
+    "types": {
+      "crystals": ["Кварцы и резонаторы", "crystal resonator кварц керамический резонатор"],
+      "oscillators": ["Генераторы", "oscillator XO TCXO OCXO VCXO MEMS тактовый генератор"],
+      "clock_ic": ["Тактовые ИС и PLL", "clock PLL ФАПЧ clock buffer synthesizer синтезатор частоты тактирование"],
+      "rtc_timers": ["Часы и таймеры", "RTC real-time clock timer часы реального времени таймер"]
+    }
+  },
+  "sensors": {
+    "label": "Датчики",
+    "types": {
+      "temperature": ["Температурные датчики", "temperature термистор NTC RTD термопара температурный датчик"],
+      "inertial": ["Движение и положение", "датчики движения accelerometer gyro IMU энкодер гироскоп акселерометр"],
+      "magnetic": ["Ток и магнитное поле", "hall Холла магнитометр датчик тока магнитный"],
+      "environment": ["Давление и среда", "pressure humidity газ влажность барометр расход"],
+      "optical_sensors": ["Свет и изображение", "photodiode phototransistor image фотодиод фототранзистор камера фотоэлемент"],
+      "touch_acoustic": ["Касание и звук", "touch microphone MEMS микрофон сенсор касания акустический"]
+    }
+  },
+  "rf": {
+    "label": "ВЧ и радиосвязь",
+    "aliases": "радиочастота и связь",
+    "types": {
+      "rf_amplifiers": ["ВЧ-усилители", "RF amplifier PA LNA MMIC СВЧ малошумящий"],
+      "rf_signal_chain": ["ВЧ-ключи и преобразователи", "RF mixer RF switch смеситель модулятор аттенюатор RF детектор"],
+      "rf_passives": ["Антенны и ВЧ-пассивы", "antenna balun SAW BAW RF filter антенна балун диплексер"],
+      "wireless": ["Беспроводные ИС и модули", "Wi-Fi WiFi BLE Bluetooth Zigbee LoRa GNSS GPS NFC RF transceiver радиомодуль"]
+    }
+  },
+  "opto": {
+    "label": "Индикация и излучатели",
+    "aliases": "свет и индикация",
+    "types": {
+      "leds": ["Светодиоды и излучатели", "LED IR лазер излучатель RGB индикатор одиночный"],
+      "displays": ["Дисплеи и индикаторы", "display OLED LCD TFT E-Ink семисегментный индикатор матрица светодиодная"]
+    }
+  },
+  "interconnect": {
+    "label": "Соединители и монтаж",
+    "aliases": "разъёмы и монтаж",
+    "types": {
+      "board_connectors": ["Печатные разъёмы", "разъёмы для платы header socket JST FFC FPC mezzanine штыревой планарный плата-плата"],
+      "standard_connectors": ["Интерфейсные разъёмы", "USB RJ45 HDMI D-Sub SMA coax jack коаксиальный"],
+      "terminal_blocks": ["Клеммники", "terminal block клеммник клемма силовой разъём"],
+      "test_points": ["Тестовые точки и перемычки", "test point jumper контакт точка измерения перемычка"],
+      "mounting_parts": ["Крепёж и отверстия", "mounting hole fiducial стойка винт механика репер монтажное отверстие"],
+      "thermal_hardware": ["Радиаторы и экраны", "heatsink shield тепловой радиатор экранирование корпус платы"]
+    }
+  },
+  "electromechanical": {
+    "label": "Электромеханика",
+    "types": {
+      "switches": ["Кнопки и переключатели", "button switch DIP switch переключатель тактовая кнопка геркон"],
+      "relays": ["Электромеханические реле", "relay Reed геркон реле контактор"],
+      "actuators": ["Двигатели и приводы", "motor linear actuator stepper соленоид вибромотор двигатель сервопривод"],
+      "sounders": ["Звукоизлучатели", "buzzer piezo speaker зуммер пьезо динамик"]
+    }
+  },
+  "other": {
+    "label": "Без категории",
+    "aliases": "на разбор",
+    "types": {}
+  }
+}
