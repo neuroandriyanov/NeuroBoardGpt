@@ -2,7 +2,7 @@
 
 [Русский](README.md) | **English**
 
-NeuroBoardGpt is an open-source electronic design automation (EDA) suite for Windows. Draw circuit schematics, lay out and route printed circuit boards (PCBs), run design-rule checks (DRC), and export Gerber and drill files. Work directly in the editors or connect an AI assistant through local Model Context Protocol (MCP) servers.
+NeuroBoardGpt is an open-source electronic design automation (EDA) suite for Windows. Draw circuit schematics, lay out and route printed circuit boards (PCBs), run design-rule checks (DRC), and export Gerber and drill files. Work directly in the editors or connect an AI agent through local Model Context Protocol (MCP) servers.
 
 Start with the included 87.5–108 MHz FM receiver. Open the schematic in SchemGpt, follow the signal path on the board in PcbGpt, and inspect the fabrication archive in GerbGpt. [Project website](https://neuroandriyanov.com/en/projects/neuroboardgpt/)
 
@@ -17,7 +17,7 @@ Start with the included 87.5–108 MHz FM receiver. Open the schematic in SchemG
 | Install the toolkit and open a working example | [Quick start](#quick-start) |
 | Inspect a complete hardware project | [87.5–108 MHz FM receiver](projects/radio-receiver/README.en.md) |
 | See how the applications fit together | [Design workflow](#design-workflow) |
-| Connect an AI assistant to the editors | [MCP setup](#mcp-setup) |
+| Connect an AI agent to the editors | [MCP setup](#mcp-setup) |
 | Prepare a board for fabrication | [PCB design guide (Russian)](docs/PCB-WORKFLOW.md) |
 
 ## Quick start
@@ -56,9 +56,9 @@ The component, schematic and PCB editors share a SQLite library. The FM receiver
 
 ## MCP setup
 
-`setup.cmd` writes a local MCP configuration for Codex. Open the project folder in Codex, trust the folder and start a new chat. The assistant can select components, draw the schematic, start routing in RoutePCB, and review the fabrication files. [PCB design guide (Russian)](docs/PCB-WORKFLOW.md) · [Codex MCP documentation](https://developers.openai.com/codex/mcp)
+`setup.cmd` writes a local MCP configuration for Codex. Open the project folder in Codex, trust the folder and start a new chat. The AI agent can select components, draw the schematic, start routing in RoutePCB, and review the fabrication files. [PCB design guide (Russian)](docs/PCB-WORKFLOW.md) · [Codex MCP documentation](https://developers.openai.com/codex/mcp)
 
-In the schematic and PCB editors, use **Правка** (Mark up) to draw over the part of the design you want to change. The editor saves the drawing with its location so an assistant can review it through MCP.
+In the schematic and PCB editors, use **Правка** (Mark up) to draw over the part of the design you want to change. The editor saves the drawing with its location so the agent can review it through MCP.
 
 Run `.\setup.cmd -ConfigureOnly` after moving the installed folder to update local paths. The [BrawserGpt guide](BrawserGpt/README.md) covers the optional store integrations.
 
