@@ -10,17 +10,18 @@ from tempfile import NamedTemporaryFile
 from uuid import uuid4
 
 from neuroboard.paths import PROJECT_ROOT
-from neuroboard.workspace import (CATALOGUE, VIEWPORT, catalogue_changes, initialize, read_state, update_state,
+from neuroboard.workspace import (CATALOGUE, VIEWPORT, catalogue_changes, check_pair, initialize, read_state, update_state,
                                   view_scope, viewport_changes)
 
 from LibGpt.pcb_library.geometry import LibraryError, checked_component
 from LibGpt.pcb_library.store import ComponentNotFound, Library
 
+from .component_search import COMPONENT_QUERY_LIMIT, component_matches
 from .corrections import STATUSES, snapshot
 from .edits import edit_sheet, sheet_view
 from .ink_image import checked_images
 from .ink_text import checked_texts
-from .model import MAX_COMPONENTS, Document, ESKD_STAMPS, blank, choice, identifier, items, mapping, number, sheet_style, text, unit_symbols
+from .model import MAX_COMPONENTS, Document, ESKD_STAMPS, blank, choice, identifier, items, mapping, number, sheet_style, size, text, unit_symbols
 from .reports import REPORTS, build_report, statistics
 
 
@@ -32,7 +33,8 @@ PEN_MAX = 12
 PEN_DEFAULT = 1
 FILE_EXT = ".pcbsch"
 FILE_LIMIT = 128 * 1024**2
-SCHEMATIC_VIEW = {**VIEWPORT, **CATALOGUE, "unit_id": None}
+SCHEMATIC_VIEW = {**VIEWPORT, **CATALOGUE, "unit_id": None, "net_highlight": None}
+COMPONENT_SEARCH = {"query": "", "match": None, "index": None, "total": 0, "request": 0, "opened": False}
 
 
 def stamp():
@@ -46,6 +48,35 @@ def encode(value):
 def revision(actual, expected):
     if type(expected) is not int or actual != expected:
         raise LibraryError(f"Ревизия изменилась. Получите документ заново. Текущая ревизия {actual}.")
+
+
+def current_net_highlight(view, revision):
+    highlight = view.get("net_highlight")
+    if highlight is not None:
+        view["net_highlight"] = (
+            {"name": highlight["name"], "at": highlight["at"]} if highlight["revision"] == revision else None
+        )
+    return view
+
+
+def checked_net_highlight(value, design, sheet, revision):
+    if value is None:
+        return None
+    value = mapping(value, "Подсветка цепи")
+    if value.keys() - {"name", "at"}:
+        raise LibraryError("Подсветка цепи принимает name и at.")
+    query = text(value.get("name"), "Имя цепи", 48).casefold()
+    net = next((net for net in design["nets"] if net["name"].casefold() == query), None)
+    if net is None or not any(item["sheet"] == sheet for group in ("wires", "ports") for item in net[group]):
+        raise LibraryError("Цепь не найдена на выбранном листе.")
+    at = value.get("at")
+    if at is not None:
+        width, height = size(next(item for item in design["sheets"] if item["id"] == sheet))
+        check_pair(at, "Координаты на листе", limit=max(width, height))
+        if not (0 <= at[0] <= width and 0 <= at[1] <= height):
+            raise LibraryError("Координаты подсветки выходят за границы листа.")
+        at = list(at)
+    return {"name": net["name"], "at": at, "revision": revision}
 
 
 def checked_strokes(strokes):
@@ -224,33 +255,90 @@ class SchematicStore:
                 "SELECT id,title,revision,updated,sketch_revision,sketch_updated FROM project WHERE id=?", (current[0],)).fetchone()
             event_id = db.execute("SELECT MAX(id) FROM event").fetchone()[0]
             view = read_state(db, view_scope(current[0], current[1])) if project else {}
+            if project and self.file_extension == FILE_EXT:
+                current_net_highlight(view, project["revision"])
+            search = {"component_search": self.component_search_state(db, project)} if (
+                project and self.file_extension == FILE_EXT
+            ) else {}
             return {"project": self.summary(project) if project else None, "sheet": current[1],
                     "mode": current[2], "event_id": event_id or 0,"pen_width":self.ink_pen_width(),
-                    "workspace_view": {**self.workspace_defaults, **view}}
+                    "workspace_view": {**self.workspace_defaults, **view}, **search}
+
+    @staticmethod
+    def component_search_state(db, row):
+        saved = read_state(db, f"schematic_component_search/{row['id']}")
+        if saved.get("revision") != row["revision"]:
+            return {**COMPONENT_SEARCH, "revision": row["revision"]}
+        return {**COMPONENT_SEARCH, **saved}
+
+    def get_schematic_component_search(self, project_id):
+        with self.connect() as db:
+            db.execute("BEGIN")
+            row = self.row(db, project_id)
+            return {"project_id": project_id, **self.component_search_state(db, row)}
+
+    def find_schematic_component(self, project_id, query, sheet=None, next_match=False):
+        query = text(query, "Поиск по схеме", COMPONENT_QUERY_LIMIT, True)
+        if type(next_match) is not bool:
+            raise LibraryError("Укажите next_match как true или false.")
+        with self.connect(write=True) as db:
+            row = self.row(db, project_id)
+            design = json.loads(row["design"])
+            current = db.execute("SELECT project_id,sheet,mode FROM session WHERE singleton=1").fetchone()
+            if sheet is not None and sheet not in {item["id"] for item in design["sheets"]}:
+                raise LibraryError("Лист не найден.")
+            preferred = sheet
+            if preferred is None and current["project_id"] == project_id:
+                preferred = current["sheet"]
+            previous = self.component_search_state(db, row)
+            hits = component_matches(design, json.loads(row["cards"]), query) if query else []
+            index = None
+            match = None
+            opened = False
+            if hits:
+                if next_match and previous["query"].casefold() == query.casefold() and previous["index"] is not None:
+                    index = (previous["index"] + 1) % len(hits)
+                else:
+                    index = next((i for i, item in enumerate(hits) if item["sheet"] == preferred), 0)
+                match = hits[index]
+                sketch_open = current["mode"] == "sketch"
+                opened = not sketch_open or current["project_id"] == project_id
+                if opened:
+                    db.execute("UPDATE session SET project_id=?,sheet=?,mode=? WHERE singleton=1",
+                               (project_id, match["sheet"], "sketch" if sketch_open else "sheet"))
+            result = update_state(db, f"schematic_component_search/{project_id}", {
+                "revision": row["revision"], "query": query, "match": match, "index": index,
+                "total": len(hits), "request": previous["request"] + 1, "opened": opened,
+            })
+        return {"project_id": project_id, **result}
 
     def view_sheet(self, db, project_id, sheet):
         row = self.row(db, project_id)
-        sheets = [item["id"] for item in json.loads(row["design"])["sheets"]]
+        design = json.loads(row["design"])
+        sheets = [item["id"] for item in design["sheets"]]
         if sheet is None:
             current = db.execute("SELECT project_id,sheet FROM session WHERE singleton=1").fetchone()
             sheet = current[1] if current[0] == project_id and current[1] in sheets else sheets[0]
         if sheet not in sheets:
             raise LibraryError("Лист не найден.")
-        return sheet
+        return sheet, row["revision"], design
 
     def get_schematic_view(self, project_id, sheet=None):
         with self.connect() as db:
-            sheet = self.view_sheet(db, project_id, sheet)
+            db.execute("BEGIN")
+            sheet, revision, _ = self.view_sheet(db, project_id, sheet)
             view = read_state(db, view_scope(project_id, sheet))
-        return {"project_id": project_id, "sheet": sheet, **SCHEMATIC_VIEW, **view}
+        return {"project_id": project_id, "sheet": sheet, **SCHEMATIC_VIEW, **current_net_highlight(view, revision)}
 
     def set_schematic_view(self, project_id, sheet=None, **changes):
         viewport_changes(changes)
         catalogue_changes(self.library, changes)
         with self.connect(write=True) as db:
-            sheet = self.view_sheet(db, project_id, sheet)
+            sheet, revision, design = self.view_sheet(db, project_id, sheet)
             scope = view_scope(project_id, sheet)
             before = read_state(db, scope)
+            if "net_highlight" in changes:
+                changes["net_highlight"] = checked_net_highlight(changes["net_highlight"], design, sheet, revision)
             current_card = changes.get("card_id", before.get("card_id"))
             if current_card != before.get("card_id"):
                 changes.setdefault("unit_id", None)
@@ -261,7 +349,7 @@ class SchematicStore:
                 ):
                     raise LibraryError("Секция УГО не найдена.")
             view = update_state(db, scope, changes)
-        return {"project_id": project_id, "sheet": sheet, **SCHEMATIC_VIEW, **view}
+        return {"project_id": project_id, "sheet": sheet, **SCHEMATIC_VIEW, **current_net_highlight(view, revision)}
 
     def create(self, title=None, activate=True, path=None, overwrite=False):
         if title is None and path is not None:

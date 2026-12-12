@@ -1,11 +1,12 @@
 from time import monotonic, sleep
 
 from neuroboard.desktop import WINDOW_ACTION, get_window, set_window
-from neuroboard.workspace import CATALOGUE_FIELDS, VIEWPORT_FIELDS
+from neuroboard.workspace import CATALOGUE_FIELDS, PAIR, VIEWPORT_FIELDS
 
 from LibGpt.pcb_library.geometry import LibraryError
 from LibGpt.pcb_library.mcp_server import BOOLEAN, INTEGER, OBJECT, STRING, ImageResult, registry as library_tools, schema
 
+from .component_search import COMPONENT_QUERY_LIMIT
 from .drawing import print_html, print_scene, render
 from .ink_image import IMAGES_SCHEMA
 from .ink_text import TEXTS_SCHEMA
@@ -162,12 +163,22 @@ def registry(store):
         {"title":STRING,"activate":BOOLEAN,"path":STRING,"overwrite":BOOLEAN},(),store.create)
     add("select_schematic","Открыть проект и лист. sketch открывает окно эскиза, correction включает выбор точки для правки.",
         {**project,"sheet":STRING,"mode":{**STRING,"enum":["sheet","sketch","correction"]}},project,store.select)
-    add("get_schematic_view", "Масштаб и сдвиг листа, выбранная карточка, секция УГО и поисковый запрос окна.",
+    add("get_schematic_view", "Масштаб и сдвиг листа, выбранная карточка, секция УГО, запрос каталога и подсвеченная цепь.",
         {**project, "sheet": STRING}, project, store.get_schematic_view, True)
-    add("set_schematic_view", "Изменить вид листа или выбрать карточку и секцию УГО в каталоге редактора.",
-        {**project, "sheet": STRING, **VIEWPORT_FIELDS, **CATALOGUE_FIELDS, "unit_id": {"type": ["string", "null"]}},
+    add("set_schematic_view", "Изменить вид листа, выбрать карточку или подсветить цепь. net_highlight=null снимает подсветку.",
+        {**project, "sheet": STRING, **VIEWPORT_FIELDS, **CATALOGUE_FIELDS, "unit_id": {"type": ["string", "null"]},
+         "net_highlight": {**schema({"name": STRING, "at": {**PAIR, "type": ["array", "null"]}}, ("name",)),
+                           "type": ["object", "null"],
+                           "description": "Имя цепи и необязательная точка [X, Y] на листе в миллиметрах."}},
         project, store.set_schematic_view)
     add("get_schematic","Получить документ, координаты выводов на сетке, предупреждения и ошибки.",project,project,store.get,True)
+    add("find_schematic_component", "Найти УГО по обозначению, секции, артикулу, названию или номиналу во всей схеме. "
+        "Открывает лист результата и отмечает УГО в редакторе. next_match=true переходит к следующему совпадению "
+        "того же запроса. Пустой query снимает отметку.",
+        {**project, "query": {**STRING, "maxLength": COMPONENT_QUERY_LIMIT}, "sheet": STRING, "next_match": BOOLEAN},
+        (*project, "query"), store.find_schematic_component)
+    add("get_schematic_component_search", "Прочитать поиск редактора, найденное УГО, лист и координаты.",
+        project, project, store.get_schematic_component_search, True)
     add("get_schematic_statistics","Статистика проекта: корпуса, секции УГО, цепи, типы монтажа и разбивка по листам.",
         project,project,store.get_statistics,True)
     add("export_schematic_soldering","Ведомость пайки XLSX с номерами пакетов, позициями, номиналами и количеством.",

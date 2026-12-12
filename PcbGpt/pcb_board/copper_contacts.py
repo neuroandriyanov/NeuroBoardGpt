@@ -145,11 +145,11 @@ def gap_covered(hit, index, same_net, half_width):
     geo = geometry()
     edge_points = closest_pair(hit.first, hit.second, None)
     corridor = geo.LineString(edge_points).buffer(half_width, cap_style="flat")
-    excluded = {hit.first.key, hit.second.key}
+    excluded = {(hit.first.key, hit.segment), (hit.second.key, hit.other_segment)}
     bounds = corridor.bounds
     for i in index.close(bounds, 0):
-        shape, _ = same_net[i]
-        if shape.key in excluded:
+        shape, segment = same_net[i]
+        if (shape.key, segment) in excluded:
             continue
         limits = shape.bounds()
         if any(max(bounds[j], limits[j]) > min(bounds[j + 2], limits[j + 2]) for j in (0, 1)):
@@ -202,7 +202,10 @@ def count_contacts(board, by_layer=None):
                     if status == "centered":
                         centered[kind].add(target)
                     if status in DEFECT_NAMES:
-                        issues.append(encounter_row(hit, layer, status, center, gap_limit, shallow_limit))
+                        issue = encounter_row(hit, layer, status, center, gap_limit, shallow_limit)
+                        if status == "off_center" and not settings.get("strict_contact_alignment", True):
+                            issue["level"] = "warning"
+                        issues.append(issue)
     order = {key: i for i, key in enumerate(by_layer)}
     issues.sort(key=lambda r: (order[r["layer"]], r["objects"], r["status"], r["at"]))
     for i, row in enumerate(issues):

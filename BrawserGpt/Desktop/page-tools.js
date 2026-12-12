@@ -9,23 +9,38 @@ const url = location.origin + location.pathname;
 const currency = /(?:\d[\d \u00a0\u202f]*(?:[,.]\d{1,2})?)\s*(?:₽|руб\.?)(?!\p{L})/iu;
 const challengeText = /captcha|капча|пройдите проверку|провер[кьи].{0,30}(?:робот|безопасност)|подтвердите.{0,24}(?:вы человек|что вы не робот)|verify (?:that )?you are (?:a )?human|security verification|just a moment/i;
 
+const rendered = element => visible(element) &&
+  element.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false;
+
+function captchaFrame(frame) {
+  const rect = frame.getBoundingClientRect();
+  if (!rendered(frame) || rect.width < 100 || rect.height < 55) return false;
+  if (!/captcha|challenges\.cloudflare\.com|verify.?human/i.test([frame.src, frame.title].join(' '))) return false;
+  if (!frame.closest('.grecaptcha-badge')) return true;
+
+  // The invisible badge anchor is not the challenge frame displayed to the user.
+  try {
+    const url = new URL(frame.src);
+    return !(url.protocol === 'https:' && ['www.google.com', 'www.recaptcha.net'].includes(url.hostname) &&
+      /^\/recaptcha\/(api2|enterprise)\/anchor$/.test(url.pathname) && url.searchParams.get('size') === 'invisible');
+  } catch {
+    return true;
+  }
+}
+
 function protectedPage() {
   const headings = Array.from(document.querySelectorAll('h1,h2,[role=dialog],[aria-modal=true]'));
   if (challengeText.test(document.title) ||
-      headings.some(element => visible(element) && challengeText.test(text(element).slice(0, 260))) ||
-      Array.from(document.querySelectorAll('iframe')).some(frame => {
-        const rect = frame.getBoundingClientRect();
-        return visible(frame) && rect.width >= 100 && rect.height >= 55 &&
-          /captcha|challenges\.cloudflare\.com|verify.?human/i.test([frame.src, frame.title].join(' '));
-      }) ||
+      headings.some(element => rendered(element) && challengeText.test(text(element).slice(0, 260))) ||
+      Array.from(document.querySelectorAll('iframe')).some(captchaFrame) ||
       Array.from(document.querySelectorAll('input[name*=captcha i],[id*=captcha i],[data-sitekey]')).some(element => {
         const rect = element.getBoundingClientRect();
-        return visible(element) && rect.height >= 25 && rect.width >= 60 &&
-          !element.closest('.grecaptcha-badge');
+        return rendered(element) && rect.height >= 25 && rect.width >= 60 &&
+          !element.closest('.grecaptcha-badge') && !element.matches('button,input[type=button],input[type=submit]');
       })) return 'captcha';
-  if (Array.from(document.querySelectorAll('input[type=password],input[autocomplete=one-time-code]')).some(visible))
+  if (Array.from(document.querySelectorAll('input[type=password],input[autocomplete=one-time-code]')).some(rendered))
     return 'account';
-  if (Array.from(document.querySelectorAll('input[autocomplete^=cc-]')).some(visible))
+  if (Array.from(document.querySelectorAll('input[autocomplete^=cc-]')).some(rendered))
     return 'checkout';
   return null;
 }
@@ -53,7 +68,7 @@ function chipSearch(limit) {
   return { title: document.title, offers: [...offers.values()] };
 }
 
-const quantities = 'input[type=number],input[inputmode=numeric],input[name*="quantity" i],input[name*="count" i],input.qty,input.count';
+const quantities = 'input[type=number],input[inputmode=numeric],input[name*="quantity" i],input[name*="count" i],input.qty,input.count,input[id^="qty_"]';
 
 function quantityField(root) {
   const fields = [...root.querySelectorAll(quantities)].filter(visible);
@@ -109,7 +124,7 @@ function chipProduct(action, expected) {
 function chipCart() {
   const root = document.querySelector('main,[role=main]') || document.body;
   const rows = new Map();
-  const linksOnPage = chipLinks(root);
+  const linksOnPage = chipLinks(root.querySelector('#cart') || root);
   for (const link of linksOnPage) {
     const href = addressOf(link);
     for (let region = link.parentElement, depth = 0; region && depth < 8; region = region.parentElement, depth++) {
@@ -119,9 +134,10 @@ function chipCart() {
       const quantity = field && positiveNumber(field.value);
       if (!quantity || rows.has(field)) continue;
       const lines = (region.innerText || '').split('\n').map(line => line.trim()).filter(Boolean).slice(0, 20);
+      const delivery = text(region).match(/(?<!\d)\d{1,2}\s+(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?:\s+20\d{2})?(?=$|\s|[.,])/iu)?.[0] ?? null;
       rows.set(field, {
         url: href, title: text(link) || link.title || links.map(text).find(Boolean) || '',
-        lots: quantity, options: [], lines, price_lines: lines.filter(line => currency.test(line)),
+        lots: quantity, options: [], lines, price_lines: lines.filter(line => currency.test(line)), delivery,
       });
       break;
     }

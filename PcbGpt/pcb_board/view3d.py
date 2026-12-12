@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from hashlib import sha256
 from io import BytesIO
+from itertools import chain
 from math import atan2, ceil, cos, floor, hypot, log10, radians, sin, tau
 from pathlib import Path
 
@@ -240,6 +241,43 @@ def fit_zoom(scene, camera, width, height):
     return min(MAX_ZOOM,max(MIN_ZOOM,.46/span))
 
 
+def paint_depth(frame, faces, surface, surface_depth):
+    from .geometry_runtime import geometry
+    geometry()
+    import numpy as np
+
+    _, image = pillow()
+    width, height = frame.size
+    pixels = np.array(frame)
+    depth = np.full((height, width), -np.inf, dtype=np.float32)
+    if surface is not None:
+        opaque = np.asarray(surface.getchannel("A")) > 0
+        np.copyto(depth, np.asarray(surface_depth, dtype=np.float32)[:, None], where=opaque)
+    for corners, rgb in faces:
+        # OBJ/STEP faces are triangles. The fallback boxes use convex quads.
+        ax, ay, az = corners[0]
+        for (bx, by, bz), (cx, cy, cz) in zip(corners[1:], corners[2:]):
+            determinant = (bx-ax)*(cy-ay)-(by-ay)*(cx-ax)
+            if abs(determinant) < 1e-10:
+                continue
+            x0 = max(0, ceil(min(ax,bx,cx)-.5))
+            x1 = min(width, floor(max(ax,bx,cx)-.5)+1)
+            y0 = max(0, ceil(min(ay,by,cy)-.5))
+            y1 = min(height, floor(max(ay,by,cy)-.5)+1)
+            if x0 >= x1 or y0 >= y1:
+                continue
+            iy, ix = np.ogrid[y0:y1, x0:x1]
+            x, y = ix+.5-ax, iy+.5-ay
+            u = (x*(cy-ay)-y*(cx-ax))/determinant
+            v = (y*(bx-ax)-x*(by-ay))/determinant
+            candidate = az+u*(bz-az)+v*(cz-az)
+            local_depth = depth[y0:y1,x0:x1]
+            visible = (u >= -1e-8) & (v >= -1e-8) & (u+v <= 1+1e-8) & (candidate > local_depth)
+            local_depth[visible] = candidate[visible]
+            pixels[y0:y1,x0:x1][visible] = rgb
+    return image.fromarray(pixels)
+
+
 def render_frame(scene, camera, size, *, fast=False, background=BACKGROUND):
     _, image = pillow()
     from PIL import ImageDraw
@@ -263,7 +301,6 @@ def render_frame(scene, camera, size, *, fast=False, background=BACKGROUND):
     def polygons(side):
         offset = z if side else -z
         projected = {}
-        visible = []
         for face, rgb in (scene.simplified if fast else scene.faces)[side]:
             corners = []
             for point in face:
@@ -272,7 +309,7 @@ def render_frame(scene, camera, size, *, fast=False, background=BACKGROUND):
                     x, y, pz = point
                     q = projected[point] = project(x,y,pz+offset)
                 corners.append(q)
-            xs, ys, depth = zip(*corners)
+            xs, ys, _ = zip(*corners)
             if min(xs) >= width or max(xs) < 0 or min(ys) >= height or max(ys) < 0:
                 continue
             a,b,c = corners[:3]
@@ -282,19 +319,32 @@ def render_frame(scene, camera, size, *, fast=False, background=BACKGROUND):
             nz /= scale
             normal = hypot(nx,ny,nz)
             light = .64 + .36*abs(nz)/max(1e-20,normal)
-            visible.append((sum(depth)/len(depth), tuple(zip(xs,ys)), tuple(round(v*light) for v in rgb)))
-        for _, points, rgb in sorted(visible, key=lambda row: row[0]):
-            draw.polygon(points, fill=rgb)
+            yield corners, tuple(round(v*light) for v in rgb)
 
-    polygons(1-front)
+    def draw_preview(side):
+        def mean_depth(item):
+            corners, _ = item
+            return sum(p[2] for p in corners)/len(corners)
+
+        for corners, rgb in sorted(polygons(side), key=mean_depth):
+            draw.polygon([p[:2] for p in corners], fill=rgb)
+
+    if fast:
+        draw_preview(1-front)
+    walls = []
     eye_x, eye_y = -cp*sy, -cp*cy
     for a,b,nx,ny,inner in scene.walls:
         facing = nx*eye_x + ny*eye_y
         if facing > 1e-7:
             tone = .75+.25*facing
             base = (73,68,48) if inner else (178,150,87)
-            draw.polygon([project(x,y,h)[:2] for (x,y),h in ((a,-z),(b,-z),(b,z),(a,z))],
-                         fill=tuple(round(value*tone) for value in base))
+            corners = [project(x,y,h) for (x,y),h in ((a,-z),(b,-z),(b,z),(a,z))]
+            rgb = tuple(round(value*tone) for value in base)
+            if fast:
+                draw.polygon([p[:2] for p in corners], fill=rgb)
+            else:
+                walls.append((corners, rgb))
+    surface = surface_depth = None
     if abs(sp) > .001:
         unit = scene.texture_scale
         surface_z = z if front else -z
@@ -310,8 +360,12 @@ def render_frame(scene, camera, size, *, fast=False, background=BACKGROUND):
         surface = scene.textures[front].transform(size, image.Transform.AFFINE,
             (x1-x0,x2-x0,x0,y1-y0,y2-y0,y0), image.Resampling.BILINEAR)
         frame.paste(surface, (0,0), surface)
-    polygons(front)
-    return frame
+        if not fast:
+            surface_depth = [sp*surface_z-cp*((top-y-.5)/scale-cp*surface_z)/sp for y in range(height)]
+    if fast:
+        draw_preview(front)
+        return frame
+    return paint_depth(frame,chain(walls,polygons(1-front),polygons(front)),surface,surface_depth)
 
 
 def ruler_ticks(height, scale, center):

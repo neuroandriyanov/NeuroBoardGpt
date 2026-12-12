@@ -293,7 +293,8 @@ def inspect(board, *, include_air=False, include_connectivity=False):
                 if gap < EPS:
                     issue("short", f"{' и '.join(names)}: медь разных цепей соприкасается.", *names, layer=layer)
                 elif gap + EPS < required_gap:
-                    issue("clearance", f"{' и '.join(names)}: зазор меди {gap:.3f} мм.", *names, layer=layer)
+                    issue("clearance", f"{' и '.join(names)}: зазор меди {gap:.3f} мм при минимуме {required_gap:g} мм.",
+                          *names, layer=layer, actual_mm=round(gap, 6), required_mm=required_gap)
             index.add(i, bounds)
 
     for key, track in board.design["tracks"].items():

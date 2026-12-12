@@ -186,13 +186,16 @@ class Board:
         limits = mapping(d["fabrication"], "Технологические ограничения")
         fields = blank()["fabrication"]
         added = {"mask_expansion_mm","paste_reduction_mm","paste_smd_only"} | SILK_FABRICATION.keys()
-        if limits.keys()-fields.keys() or fields.keys()-limits.keys()-added:
+        if limits.keys()-fields.keys()-{"strict_contact_alignment"} or fields.keys()-limits.keys()-added:
             raise LibraryError("Укажите действующие поля fabrication. Допустимые ключи доступны в get_board.")
         d["fabrication"] = {key:metric(limits.get(key,fields[key]),key,0,20) for key in fields if key != "paste_smd_only"}
         for key in ("min_silk_line_width_mm","min_silk_text_height_mm"):
             if d["fabrication"][key] < .05:
                 raise LibraryError(f"{key}: укажите положительный технологический минимум от 0,05 мм.")
         d["fabrication"]["paste_smd_only"] = boolean(limits.get("paste_smd_only",True),"Паста только для SMD")
+        if "strict_contact_alignment" in limits:
+            d["fabrication"]["strict_contact_alignment"] = boolean(
+                limits["strict_contact_alignment"], "Требовать центрирования примыканий")
         if "export_settings" not in d and d["via_styles"].get("standard") == {
             "drill_mm":.3,"diameter_mm":.7,"tented":False
         }:

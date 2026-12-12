@@ -179,7 +179,8 @@ def export_design(board, name):
     dsn.extend([f"    (boundary {' '.join(boundaries)})", f"    (via {stack_ids})",
                 f"    (property (pcb_gpt_copper_edge {length(design['fabrication']['min_copper_to_board_edge_mm'])}))",
                 f"    (grid wire {grid})", f"    (grid via {grid})",
-                f"    (rule (width {length(signal['width_mm'])}) (clearance {length(signal['clearance_mm'])}))",
+                f"    (rule (width {length(signal['width_mm'])}) "
+                f"(clearance {length(design['fabrication']['min_copper_gap_mm'])}))",
                 *exclusions, "  )", "  (placement", *placement, "  )", "  (library", *images, "  )", "  (network"])
     for net in board.nets:
         values = " ".join(quoted(pin) for pin in pins[net])

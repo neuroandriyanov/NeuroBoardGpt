@@ -1,3 +1,4 @@
+from collections import defaultdict
 from html import escape
 from math import cos, pi, radians, sin
 
@@ -13,15 +14,22 @@ class Scene:
         self.width, self.height = width, height
         self.colors = COLORS if colors is None else colors
         self.items = []
+        self.net_items = defaultdict(list)
 
-    def line(self, points, tone="symbol", stroke=0.22, *, closed=False, fill=False):
-        self.items.append(("path",tuple(points),tone,stroke,closed,fill))
+    def line(self, points, tone="symbol", stroke=0.22, *, closed=False, fill=False, net=None):
+        item = ("path",tuple(points),tone,stroke,closed,fill)
+        self.items.append(item)
+        if net is not None:
+            self.net_items[net].append(item)
 
     def rect(self, x, y, w, h, tone="frame", stroke=0.22):
         self.line(((x,y),(x+w,y),(x+w,y+h),(x,y+h)),tone,stroke,closed=True)
 
-    def dot(self, x, y, radius, tone="wire"):
-        self.items.append(("dot",x,y,radius,tone))
+    def dot(self, x, y, radius, tone="wire", *, net=None):
+        item = ("dot",x,y,radius,tone)
+        self.items.append(item)
+        if net is not None:
+            self.net_items[net].append(item)
 
     def text(self, x, y, value, height=2.05, tone="note", anchor="start", bold=False):
         if value:
@@ -158,7 +166,7 @@ def wires(scene, segments):
             if r >= .45:
                 gaps.setdefault(x,[]).append((y-r-.34,y-r+.34,y))
         line.append(b)
-        scene.line(line,"wire",.26)
+        scene.line(line,"wire",.26,net=seg["name"])
     for seg in segments:
         (x,y),(nx,ny) = seg["a"],seg["b"]
         if x != nx:
@@ -169,10 +177,10 @@ def wires(scene, segments):
             if not start < cross < end or right <= low:
                 continue
             if low < left:
-                scene.line(((x,low),(x,left)),"wire",.26)
+                scene.line(((x,low),(x,left)),"wire",.26,net=seg["name"])
             low = right
         if low < end:
-            scene.line(((x,low),(x,end)),"wire",.26)
+            scene.line(((x,low),(x,end)),"wire",.26,net=seg["name"])
 
 
 def draw_port(scene, port):
@@ -225,7 +233,7 @@ def draw_symbol(scene, doc, ref, unit_id, placement, symbol, section, selected):
         inner = transform(placement,pin["x"]+pin["length"]*cos(angle),pin["y"]+pin["length"]*sin(angle))
         dx,dy = inner[0]-a[0],inner[1]-a[1]
         b = (inner[0],a[1]) if abs(dx)>=abs(dy) else (a[0],inner[1])
-        scene.line((a,b),tone,.20)
+        scene.line((a,b),tone,.20,net=doc.pin_nets.get((ref,pin["number"])))
         traces.append(b)
         mx,my = (a[0]+b[0])/2,(a[1]+b[1])/2
         if pin["electrical"] == "no_connect" or (ref,pin["number"]) in doc.no_connect:
@@ -249,6 +257,9 @@ def draw_symbol(scene, doc, ref, unit_id, placement, symbol, section, selected):
     x,anchor = (max(overhead)+1.7,"start") if overhead else ((left+right)/2,"middle")
     scene.text(x,top-3.85,ref_text,2.05,"ref",anchor,True)
     scene.text(x,top-1.8,doc.components[ref]["value"],1.65,"value",anchor)
+    if hasattr(scene, "component_bounds"):
+        xs, ys = zip(*traces, (placement["x"], placement["y"]))
+        scene.component_bounds[ref, unit_id] = (min(xs), min(ys), max(xs), max(ys))
 
 
 def render(summary, doc, sheet_id, *, stamp=None, selected=None):
@@ -256,6 +267,7 @@ def render(summary, doc, sheet_id, *, stamp=None, selected=None):
     index = list(doc.sheets).index(sheet_id)
     style = sheet_style(sheet if stamp is None else {"stamp":choice(stamp,STAMPS,"Штамп")},doc.design["stamp"],index)
     scene = Scene(*size(sheet))
+    scene.component_bounds = {}
     border(scene,sheet,summary,doc,style,index+1)
     content(scene,doc,sheet_id,selected)
     return scene
@@ -267,9 +279,11 @@ def content(scene,doc,sheet_id,selected=None):
         if placement["sheet"] == sheet_id:
             draw_symbol(scene,doc,ref,unit,placement,symbol,section,selected==ref)
     for xy in doc.junctions[sheet_id]:
-        scene.dot(*xy,.48)
+        scene.dot(*xy,.48,net=doc.junction_nets[sheet_id].get(xy))
     for port in doc.ports[sheet_id]:
+        before = len(scene.items)
         draw_port(scene,port)
+        scene.net_items[port["name"]].extend(scene.items[before:])
     for note in doc.notes:
         if note["sheet"] == sheet_id:
             scene.text(*note["at"],note["text"])

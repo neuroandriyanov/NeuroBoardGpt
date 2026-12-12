@@ -33,7 +33,11 @@ if (product) {
 }
 
 const cart = document.getElementById('cart');
-if (cart) {
+if (cart && !ali) {
+  cart.innerHTML = basket().map(row => '<table><tbody><tr><td><a href="' + productUrl + '">' + name +
+    '</a></td><td>19 декабря</td><td>' + price + ' <input type="text" id="qty_12345" value="' +
+    row.lots + '"></td></tr></tbody></table>').join('') || '<p>Корзина пуста</p>';
+} else if (cart) {
   cart.innerHTML = basket().map(row => '<article><a href="' + productUrl + '">' + name +
     '</a><div class="ProductDescription__subtitle">' + row.variant + '</div><p>' + price +
     '</p><div class="ProductNumAction__block"><button data-testid="productDecrementButton">−</button><input type="number" value="' +

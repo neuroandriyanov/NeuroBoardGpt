@@ -143,6 +143,7 @@ class Document:
         self.sheets, self.components, self.pins, self.units = {}, {}, {}, []
         self.nets, self.notes = [], []
         self.segments, self.ports, self.junctions, self.bridges = (defaultdict(list) for _ in range(4))
+        self.junction_nets = defaultdict(dict)
         self.problems = []
         self.pin_nets = {}
         stamp = choice(raw.get("stamp", "standard"), STAMPS, "Штамп")
@@ -422,6 +423,7 @@ class Document:
         for node, links in graph.items():
             if len(links) >= 3:
                 self.junctions[node[0]].append(node[1])
+                self.junction_nets[node[0]][node[1]] = net["name"]
             if len(links) == 1 and node not in ports and node not in net["anchors"]:
                 self.issue("error", f"{node[0]}: свободный конец цепи {net['name']} в точке {node[1]}.")
         vertices = set(graph)

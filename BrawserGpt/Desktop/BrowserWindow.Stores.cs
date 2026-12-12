@@ -21,7 +21,8 @@ public partial class BrowserWindow
 
     private sealed record Product(string Url, string Title, string[] Prices, string[] Shipping, int? Lots,
         string[] Selected, string[] Variants, bool CanAdd);
-    private sealed record CartRow(string Url, string Title, int? Lots, string[] Options, string[] Lines, string[] PriceLines);
+    private sealed record CartRow(string Url, string Title, int? Lots, string[] Options, string[] Lines,
+        string[] PriceLines, string? Delivery = null);
     private sealed record Cart(CartRow[] Items, string[] Summary, bool Empty, string[]? UnparsedUrls);
     private sealed record Preview(string Id, BrowserTab Tab, long Revision, Store Store, Product Product,
         string CartRevision, long Expires);
@@ -193,7 +194,7 @@ public partial class BrowserWindow
 
     private static string CartRevision(Cart cart)
     {
-        var rowKeys = cart.Items.Select(row => JsonSerializer.Serialize(new { row.Url, row.Title, row.Lots, row.Options, row.PriceLines }))
+        var rowKeys = cart.Items.Select(row => JsonSerializer.Serialize(new { row.Url, row.Title, row.Lots, row.Options, row.PriceLines, row.Delivery }))
             .Order(StringComparer.Ordinal);
         string snapshot = JsonSerializer.Serialize(new { rowKeys, cart.Summary, cart.Empty, cart.UnparsedUrls });
         return Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(snapshot)))[..24];

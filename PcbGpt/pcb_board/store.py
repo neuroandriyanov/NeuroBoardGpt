@@ -393,8 +393,14 @@ class BoardStore(SchematicStore):
             return db.execute(table+" WHERE f.path=? AND f.digest=?", (os.path.normcase(str(path)),digest)).fetchone()
 
     @staticmethod
-    def portable_source_path(path):
-        return (path.relative_to(PROJECT_ROOT) if path.is_relative_to(PROJECT_ROOT) else path).as_posix()
+    def schematic_source_root():
+        root = os.environ.get("PCB_BOARD_SOURCE_ROOT")
+        return Path(root).resolve() if root else PROJECT_ROOT
+
+    @classmethod
+    def portable_source_path(cls, path):
+        root = cls.schematic_source_root()
+        return (path.relative_to(root) if path.is_relative_to(root) else path).as_posix()
 
     def file_handoff(self, path):
         path = Path(path).resolve()
@@ -421,6 +427,12 @@ class BoardStore(SchematicStore):
             return self.file_handoff(path)
         if source:
             row = self.linked_schematic(project_id=source["id"])
+            saved_path = Path(source["path"]) if source.get("path") else None
+            source_path = self.schematic_source_root() / saved_path if saved_path is not None else None
+            if (row is not None and row["path"] and saved_path is not None and not saved_path.is_absolute()
+                    and os.environ.get("PCB_BOARD_SOURCE_ROOT") and source_path.is_file()
+                    and Path(row["path"]).resolve() != source_path.resolve()):
+                return self.file_handoff(source_path)
             if row is not None:
                 doc = Document(json.loads(row["design"]),json.loads(row["cards"]))
                 payload = self.handoff(self.summary(row), doc)
@@ -429,9 +441,9 @@ class BoardStore(SchematicStore):
                 elif "path" in source:
                     payload["source"]["path"] = source["path"]
                 return payload
-            if source.get("path"):
+            if source_path is not None:
                 try:
-                    return self.file_handoff(PROJECT_ROOT/source["path"])
+                    return self.file_handoff(source_path)
                 except FileNotFoundError:
                     pass
         raise SchematicSourceUnavailable("Исходная схема недоступна. Укажите файл .pcbsch или *.pcb-net.json.")

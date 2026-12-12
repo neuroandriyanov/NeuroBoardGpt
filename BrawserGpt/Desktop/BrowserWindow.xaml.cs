@@ -135,8 +135,8 @@ public partial class BrowserWindow : Window
         if (_manual is { } manual)
         {
             ManualText.Text = DescribeManual(manual);
-            OpenCheckButton.Content = manual.Reason == "captcha" ? "Открыть проверку" : "Вернуться во вкладку";
-            OpenCheckButton.Visibility = _tabs.Contains(manual.Tab) && (manual.Reason == "captcha" || manual.Tab != _active)
+            OpenCheckButton.Content = manual.Reason == "captcha" ? "К вкладке проверки" : "Вернуться во вкладку";
+            OpenCheckButton.Visibility = _tabs.Contains(manual.Tab) && manual.Tab != _active
                 ? Visibility.Visible : Visibility.Collapsed;
             ResumeButton.IsEnabled = CanResume(manual);
         }
@@ -271,7 +271,8 @@ public partial class BrowserWindow : Window
         if (_manual is not null) return;
         _manual = new ManualMode(tab, reason);
         ClearPreview();
-        UpdateUi();
+        if (reason == "captcha") SelectTab(tab);
+        else UpdateUi();
         ShowBrowser();
     }
 
@@ -398,6 +399,15 @@ public partial class BrowserWindow : Window
         var store = StoreById((string)((Button)sender).Tag);
         await UiAsync(() => GoAsync(FocusStore(store), ShopUri(store, "/")));
     }
+    private async void PromelecClick(object sender, RoutedEventArgs e) => await UiAsync(async () =>
+    {
+        var tab = _tabs.FirstOrDefault(tab => tab.Uri?.IdnHost is "www.promelec.ru" or "promelec.ru");
+        if (tab is not null)
+            SelectTab(tab);
+        else
+            await GoAsync(_active.Empty ? _active : AddTab(), new Uri("https://www.promelec.ru/"));
+    });
+
     private async void CartClick(object sender, RoutedEventArgs e)
     {
         var store = StoreById((string)((Button)sender).Tag);

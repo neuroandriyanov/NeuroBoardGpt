@@ -11,12 +11,14 @@ from LibGpt.pcb_library.geometry import LibraryError
 from LibGpt.pcb_library.taxonomy import CATEGORIES, TYPE_LABELS
 
 from .component_preview import SymbolThumbnail
+from .component_search import COMPONENT_QUERY_LIMIT
 from .corrections import snapshot
 from .drawing import COLORS, render
 from .ink_image import MAX_IMAGES, MAX_IMAGE_BYTES, encode_clipboard, grab_clipboard, pillow
 from .ink_text import FONT_PX, LINE_PX, checked_texts, lines_for
 from .mcp import native_print
 from .model import ESKD_STAMPS, PAPER, unit_symbols
+from .net_highlight import highlight_items, net_at
 from .report_dialog import show_statistics
 from .reports import REPORTS
 from .store import FILE_EXT, PEN_MAX, PEN_MIN, SKETCH_HEIGHT, SKETCH_WIDTH
@@ -27,6 +29,7 @@ TITLES = {"eskd_auto":"ЕСКД · автоматически", "eskd_1":"ЕСК
           "standard":"Полный", "compact":"Компактный", "none":"Без штампа"}
 ORIENTATIONS = {"landscape":"Альбомная", "portrait":"Книжная"}
 SCHEMATIC_FILES = [("Схемы PCB",f"*{FILE_EXT}")]
+NET_HIGHLIGHT_COLORS = {**COLORS, "wire": "#bd3c14", "port": "#bd3c14", "symbol": "#bd3c14"}
 
 
 def paint_scene(canvas,items,scale,left,top,colors=COLORS,*,tags=()):
@@ -63,7 +66,12 @@ class SheetCanvas(tk.Canvas):
         self.view_scope = None
         self.view_changed = None
         self.view_request = None
+        self.component_bounds = None
+        self.net_highlight = None
+        self.hover_highlight = None
         self.bind("<Configure>", lambda _: self.request_draw())
+        self.bind("<Motion>", self.hover_net)
+        self.bind("<Leave>", self.leave_net)
         self.bind("<MouseWheel>",self.zoom_at)
         self.bind("<Button-4>",self.zoom_at)
         self.bind("<Button-5>",self.zoom_at)
@@ -88,6 +96,7 @@ class SheetCanvas(tk.Canvas):
 
     def apply_view(self, scope, view):
         if self.view_scope != scope:
+            self.leave_net()
             if self.view_request is not None:
                 self.after_cancel(self.view_request)
                 self.view_request = None
@@ -96,6 +105,50 @@ class SheetCanvas(tk.Canvas):
         if self.view_request is None and (zoom, pan) != (self.zoom, self.pan):
             self.zoom, self.pan = zoom, pan
             self.request_draw()
+        self.show_net(view.get("net_highlight"))
+
+    def show_net(self, highlight):
+        if self.net_highlight != highlight:
+            if self.hover_highlight != highlight:
+                self.hover_highlight = None
+            self.net_highlight = highlight
+            self.draw_net_highlight()
+
+    def hover_net(self, event):
+        if self.scene is None or self.drag is not None or self.mark_at is not None:
+            return
+        scale, (left, top) = self.transform()
+        x, y = (event.x - left) / scale, (event.y - top) / scale
+        name = None
+        if 0 <= x <= self.scene.width and 0 <= y <= self.scene.height:
+            name = net_at(self.scene, x, y, min(2, 5 / scale))
+        if name is None:
+            self.leave_net()
+        elif not self.hover_highlight or self.hover_highlight["name"] != name:
+            self.hover_highlight = {"name": name, "at": [round(x, 2), round(y, 2)]}
+            self.publish_net(self.hover_highlight)
+
+    def leave_net(self, _=None):
+        if self.hover_highlight is not None and self.net_highlight == self.hover_highlight:
+            self.publish_net(None)
+        self.hover_highlight = None
+
+    def publish_net(self, highlight):
+        if self.view_scope is not None and self.view_changed is not None:
+            try:
+                highlight = self.view_changed(self.view_scope, net_highlight=highlight)["net_highlight"]
+            except (DatabaseError, LibraryError):
+                self.hover_highlight = None
+                return
+        self.show_net(highlight)
+
+    def draw_net_highlight(self):
+        self.delete("net-highlight")
+        if self.scene is not None and self.net_highlight is not None:
+            items = self.scene.net_items.get(self.net_highlight["name"], ())
+            scale, (left, top) = self.transform()
+            paint_scene(self, highlight_items(items), scale, left, top, NET_HIGHLIGHT_COLORS,
+                        tags=("net-highlight",))
 
     def notify_view(self):
         if self.view_scope is not None and self.view_changed is not None:
@@ -114,6 +167,7 @@ class SheetCanvas(tk.Canvas):
 
     def start_pan(self,event):
         self.focus_set()
+        self.leave_net()
         if self.mark_at is not None and event.num == 1:
             self.drag = None
             if self.scene is not None:
@@ -149,6 +203,32 @@ class SheetCanvas(tk.Canvas):
     def request_draw(self):
         self.draw()
 
+    def component_box(self):
+        scale, (left, top) = self.transform()
+        x0, y0, x1, y1 = self.component_bounds
+        return left + x0 * scale, top + y0 * scale, left + x1 * scale, top + y1 * scale
+
+    def show_component(self, bounds, *, reveal=False):
+        changed = self.component_bounds != bounds
+        self.component_bounds = bounds
+        if reveal and bounds is not None:
+            x0, y0, x1, y1 = self.component_box()
+            width, height = self.winfo_width(), self.winfo_height()
+            if not (12 <= x0 <= x1 <= width - 12 and 12 <= y0 <= y1 <= height - 12):
+                self.pan = self.pan[0] + (width - x0 - x1) / 2, self.pan[1] + (height - y0 - y1) / 2
+                self.request_draw()
+                self.notify_view()
+                return
+        if changed:
+            self.draw_component_highlight()
+
+    def draw_component_highlight(self):
+        tag = "component_highlight"
+        self.delete(tag)
+        if self.scene is not None and self.component_bounds is not None:
+            x0, y0, x1, y1 = self.component_box()
+            self.create_rectangle(x0 - 5, y0 - 5, x1 + 5, y1 + 5, outline="#c63845", width=2, tags=tag)
+
     def draw(self):
         self.delete("all")
         if self.scene is None:
@@ -168,7 +248,9 @@ class SheetCanvas(tk.Canvas):
                     px,py = left+x*dx,top+y*dx
                     self.create_oval(px-.65,py-.65,px+.65,py+.65,fill="#d4e2e8",outline="")
         paint_scene(self,self.scene.items,scale,left,top)
+        self.draw_net_highlight()
         self.zoom_label.configure(text=f"{self.zoom:.0%}")
+        self.draw_component_highlight()
 
 
 class InkCanvas(tk.Canvas):
@@ -523,6 +605,7 @@ class Editor:
         self.poll_request = None
         self.sheet_id = self.mode = None
         self.workspace_view = {}
+        self.component_search_marker = None
         self.dismiss_ink = self.sketch_project = None
         self.pen_width = tk.IntVar(root,value=store.ink_pen_width())
         self.library_items = {}
@@ -544,6 +627,7 @@ class Editor:
         root.bind("<Control-s>",lambda _: self.save_project())
         root.bind("<Control-Shift-S>",lambda _: self.save_project(save_as=True))
         root.bind("<Control-0>",lambda _: self.sheet_canvas.fit())
+        root.bind("<Control-f>",self.focus_component_search)
         root.bind("<Escape>",lambda _: self.escape())
         self.refresh_catalogue()
         if self.store.state()["project"] is None:
@@ -626,6 +710,17 @@ class Editor:
         self.page_stamp = self.page_option(controls,tuple(TITLES.values()),19,"stamp")
         self.zoom = ttk.Button(controls,text="100%",style="View.TButton",command=lambda: self.sheet_canvas.fit())
         self.zoom.pack(side="right",padx=8)
+        find = panel(desk)
+        find.pack(fill="x")
+        label(find, "Поиск по схеме", 9, MUTED).pack(side="left", padx=(11, 6), pady=4)
+        self.component_query = tk.StringVar(self.root)
+        self.component_search = ttk.Entry(find, textvariable=self.component_query, width=18)
+        self.component_search.pack(side="left", padx=(0, 5), pady=4)
+        self.component_search.bind("<Return>", self.find_component)
+        self.component_search.bind("<Escape>", self.clear_component_search)
+        ttk.Button(find, text="Найти", style="Toolbar.TButton", command=self.find_component).pack(side="left")
+        self.component_search_status = label(find, "", 9, MUTED)
+        self.component_search_status.pack(side="left", padx=8)
         self.make_sheet_tabs(desk)
         self.sheet_canvas = SheetCanvas(desk,self.zoom)
         self.sheet_canvas.view_changed = lambda scope, **view: self.store.set_schematic_view(*scope, **view)
@@ -861,6 +956,44 @@ class Editor:
         if self.sheet_id != key or self.mode == "sketch":
             self.perform(lambda:self.store.select(self.summary["id"],key,mode="sheet"))
 
+    def focus_component_search(self, _event=None):
+        self.component_search.focus_set()
+        self.component_search.selection_range(0, "end")
+        return "break"
+
+    def find_component(self, _event=None):
+        if self.summary is not None:
+            raw = self.component_query.get()[:COMPONENT_QUERY_LIMIT]
+            query = "".join(char if ord(char) >= 32 else " " for char in raw)
+            self.perform(lambda: self.store.find_schematic_component(
+                self.summary["id"], query, self.sheet_id, next_match=True))
+        return "break"
+
+    def clear_component_search(self, _event=None):
+        self.component_query.set("")
+        self.find_component()
+        self.sheet_canvas.focus_set()
+        return "break"
+
+    def apply_component_search(self, search):
+        marker = (self.summary["id"], search["revision"], search["request"])
+        searched = self.component_search_marker != marker
+        if searched:
+            self.component_search_marker = marker
+            self.component_query.set(search["query"])
+            match = search["match"]
+            if match is not None:
+                sheet_title = self.doc.sheets[match["sheet"]]["title"]
+                status = f"{match['designation']} · {sheet_title} · {search['index'] + 1}/{search['total']}"
+            else:
+                status = "Компонент не найден" if search["query"] else ""
+            self.component_search_status.configure(text=status)
+        match = search["match"]
+        bounds = None
+        if match is not None and match["sheet"] == self.sheet_id:
+            bounds = self.sheet_canvas.scene.component_bounds.get((match["ref"], match["unit"]))
+        self.sheet_canvas.show_component(bounds, reveal=searched)
+
     def add_sheet(self):
         if self.summary:
             self.perform(lambda:self.store.add_sheet(self.summary["id"],self.summary["revision"]))
@@ -928,6 +1061,8 @@ class Editor:
     def escape(self):
         if self.summary is not None and self.sheet_canvas.mark_at is not None:
             self.perform(lambda:self.store.close_ink_mode(self.summary["id"],"correction"))
+        elif self.component_query.get():
+            self.clear_component_search()
 
     def toggle_correction(self):
         if self.summary is not None and self.dismiss_ink is None:
@@ -935,6 +1070,8 @@ class Editor:
             self.perform(lambda:self.store.select(self.summary["id"],mode=mode))
 
     def set_correction_mode(self,armed):
+        if armed:
+            self.sheet_canvas.leave_net()
         self.sheet_canvas.mark_at = self.open_correction if armed else None
         self.sheet_canvas.configure(cursor="crosshair" if armed else "")
         self.correction_button.configure(style="Accent.TButton" if armed else "TButton")
@@ -1115,6 +1252,7 @@ class Editor:
             self.update_page_controls()
         self.sheet_canvas.apply_view((current["id"], sheet), state["workspace_view"])
         self.apply_catalogue_view(state["workspace_view"])
+        self.apply_component_search(state["component_search"])
         mode = state["mode"]
         self.mode = mode
         if self.sketch_project is not None and (mode != "sketch" or self.sketch_project != current["id"]):

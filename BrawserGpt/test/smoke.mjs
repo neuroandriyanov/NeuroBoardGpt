@@ -110,6 +110,7 @@ try {
     assert.equal(saved.data.cart.items[0].lots, quantity);
     assert.ok(saved.data.revision);
     if (store === 'aliexpress') assert.ok(saved.data.cart.items[0].options.includes('DIP-8'));
+    else assert.equal(saved.data.cart.items[0].delivery, '19 декабря');
     const stale = await call('shop_cart_add', { preview_id: prepared.data.preview_id });
     assert.equal(stale.structuredContent.code, 'preview_expired');
   }

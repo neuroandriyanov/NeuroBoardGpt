@@ -121,6 +121,23 @@ class BoardSyncTests(unittest.TestCase):
         self.assertGreater(report["items"][0]["overlap_mm"],report["thresholds"]["shallow_overlap_mm"])
         self.assertEqual(report["items"][0]["required_mm"],.2)
 
+    def test_contact_alignment_remains_strict_until_the_board_opts_out(self):
+        self.call("edit_board", **self.key, expected_revision=2, preview=False,
+                  changes={"tracks":{"p":{"points":[[11.8,20],[18.5,20]]}}})
+        before = self.call("get_board", **self.key)
+        self.assertNotIn("strict_contact_alignment", before["design"]["fabrication"])
+
+        def contact():
+            report = self.call("check_board_contacts", **self.key, kind="pad", layer="top")
+            return next(row for row in report["items"] if row["objects"] == ["p","R1.2"])
+
+        strict = contact()
+        self.assertEqual((strict["status"], strict["level"]), ("off_center", "error"))
+        self.call("edit_board", **self.key, expected_revision=3, preview=False,
+                  changes={"fabrication":{"strict_contact_alignment":False}})
+        after = contact()
+        self.assertEqual((after["status"], after["level"]), ("off_center", "warning"))
+
     def test_narrow_via_gap_blocks_release_and_can_be_repaired_through_preview(self):
         _, board = self.store.document(self.key["project_id"])
         radius = board.via_style(board.design["vias"]["p1"])["diameter_mm"]/2

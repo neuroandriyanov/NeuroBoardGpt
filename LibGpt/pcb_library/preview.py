@@ -33,7 +33,9 @@ def decode_text(data):
 
 
 def read_mesh(filename, data):
+    default_color = (71, 150, 168)
     faces = []
+    colors = []
     if Path(filename).suffix.lower() == ".stl":
         count = unpack_from("<I", data, 80)[0] if len(data) >= 84 else None
         if count is not None and 84+count*50 == len(data):
@@ -49,6 +51,7 @@ def read_mesh(filename, data):
             faces = [tuple(points[index:index+3]) for index in range(0, len(points), 3)]
     elif Path(filename).suffix.lower() == ".obj":
         points = []
+        vertex_colors = []
         for line in decode_text(data).splitlines():
             fields = line.partition("#")[0].split()
             if not fields:
@@ -57,6 +60,14 @@ def read_mesh(filename, data):
                 if len(fields) < 4 or len(points) >= MESH_LIMIT*3:
                     raise LibraryError("Некорректный OBJ или превышен лимит точек просмотра.")
                 points.append(tuple(map(float, fields[1:4])))
+                rgb = ()
+                if len(fields) == 7:
+                    try:
+                        rgb = tuple(map(float, fields[4:7]))
+                    except ValueError:
+                        pass  # The geometry remains valid with unsupported vertex attributes.
+                vertex_colors.append(tuple(round(channel * 255) for channel in rgb)
+                                     if rgb and all(0 <= channel <= 1 for channel in rgb) else default_color)
             if fields[0] == "f":
                 indices = [int(field.split("/")[0]) for field in fields[1:]]
                 if len(indices) < 3 or any(i == 0 or abs(i) > len(points) for i in indices):
@@ -65,9 +76,11 @@ def read_mesh(filename, data):
                     raise LibraryError(f"Сетка для просмотра должна содержать до {MESH_LIMIT} треугольников.")
                 polygon = [points[i-1 if i>0 else i] for i in indices]
                 faces.extend((polygon[0], polygon[i], polygon[i+1]) for i in range(1, len(polygon)-1))
+                first = indices[0]
+                colors.extend([vertex_colors[first-1 if first>0 else first]] * (len(polygon)-2))
     if not faces or any(not isfinite(n) or abs(n) > 1e6 for face in faces for point in face for n in point):
         raise LibraryError("В файле нет корректной трёхмерной сетки.")
-    return [(face, (71, 150, 168)) for face in faces]
+    return list(zip(faces, colors or [default_color] * len(faces)))
 
 
 def read_step(data):
